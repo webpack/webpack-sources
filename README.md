@@ -29,8 +29,8 @@ Source.prototype.buffer() -> Buffer
 ```
 
 Returns the represented source code as Buffer. Strings are converted to utf-8.
-The result is a plain `Uint8Array` instead when the buffer output type is set to
-`"uint8array"` (see [`util.stringBufferUtils`](#utilstringbufferutils)).
+Where `Buffer` does not exist (e.g. in browsers) it returns a `Uint8Array`.
+Prefer [`bytes`](#bytes) in new code.
 
 #### `buffers`
 
@@ -47,6 +47,34 @@ can accept an array of buffers (e.g. writing via `fs.createWriteStream` or
 `writev`) should prefer this method for better performance.
 
 The default implementation returns `[this.buffer()]`.
+
+#### `bytes`
+
+<!-- eslint-skip -->
+
+```typescript
+Source.prototype.bytes() -> Uint8Array
+```
+
+Returns the represented source code as utf-8 bytes. Unlike `buffer()`, the
+contract is a `Uint8Array`, so it does not rely on Node.js `Buffer` and works
+the same in browsers. In Node.js it returns the same object as `buffer()` (a
+`Buffer` is a `Uint8Array`), so it costs nothing extra.
+
+The default implementation returns `this.buffer()`.
+
+#### `bytesList`
+
+<!-- eslint-skip -->
+
+```typescript
+Source.prototype.bytesList() -> Uint8Array[]
+```
+
+Like `bytes()`, but as an array of chunks, avoiding the join of composite
+sources, like `buffers()` does for `buffer()`.
+
+The default implementation returns `this.buffers()`.
 
 #### `size`
 
@@ -298,33 +326,10 @@ util.sourceMap.originalPositionFor(
 
 Returns where a generated position came from: the closest mapping at or before `column` on `line`, or `null` when nothing maps there. Lines count from one and columns from zero, on both sides. `source` is joined with the map's `sourceRoot`. It decodes the whole map, so it suits a one-off lookup such as an error location.
 
-## `util.stringBufferUtils`
+## Bytes and `Buffer`
 
 Any `Uint8Array` (a `Buffer` is one) is accepted wherever bytes are accepted,
 and nothing requires `Buffer`, so the package runs in browsers without
-polyfills. Where `Buffer` exists and the output type is `"buffer"` (the
-default in Node.js), `Buffer` is used for encoding, byte length and
+polyfills. Where `Buffer` exists, it is used for encoding, byte length and
 concatenation, as it is faster there. Otherwise strings are encoded with
-`TextEncoder` and decoded with `TextDecoder`, with a `Buffer` fallback where
-those APIs are missing (old Node.js versions).
-
-### `setBufferOutputType` / `getBufferOutputType`
-
-<!-- eslint-skip -->
-
-```typescript
-setBufferOutputType(type: "buffer" | "uint8array") -> void
-getBufferOutputType() -> "buffer" | "uint8array"
-```
-
-Chooses what `buffer()`, `buffers()`, `source()` of binary sources,
-`CachedSource#getCachedData()`, `SourceMapSource#getArgsAsBuffers()` and the
-bytes passed to `hash.update()` hand out:
-
-- `"buffer"` (default when `Buffer` exists): a Node.js `Buffer`. A plain
-  `Uint8Array` passed in is wrapped without copying.
-- `"uint8array"` (default when `Buffer` does not exist): a plain `Uint8Array`.
-  A `Buffer` passed in is handed out as a plain view, without copying. Hashes
-  passed to `updateHash` must accept `Uint8Array`.
-
-The setting is global, so set it once before creating sources.
+`TextEncoder` and decoded with `TextDecoder`.

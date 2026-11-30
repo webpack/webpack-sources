@@ -2,9 +2,10 @@
 
 const assert = require("assert");
 const crypto = require("crypto");
-const { afterEach, describe, it } = require("node:test");
+const { describe, it } = require("node:test");
 const {
 	CachedSource,
+	CompatSource,
 	ConcatSource,
 	OriginalSource,
 	PrefixSource,
@@ -14,8 +15,6 @@ const {
 	util,
 } = require("../");
 const bytes = require("../lib/helpers/bytes");
-
-const { getBufferOutputType, setBufferOutputType } = util.stringBufferUtils;
 
 const SAMPLES = [
 	"",
@@ -148,98 +147,99 @@ describe("bytes helpers", () => {
 		assert.ok(!bytes.isBytes(new Uint16Array(1)));
 		assert.ok(!bytes.isBytes(undefined));
 	});
-
-	it("rejects an unknown output type", () => {
-		assert.throws(
-			() =>
-				setBufferOutputType(
-					/** @type {"buffer"} */ (/** @type {unknown} */ ("nope")),
-				),
-			TypeError,
-		);
-	});
 });
 
-describe("buffer output type", () => {
-	afterEach(() => setBufferOutputType("buffer"));
+describe("bytes() / bytesList()", () => {
+	/** @returns {import("../lib/Source")[]} one source of each kind */
+	const allSources = () => [
+		new RawSource("a é"),
+		new RawSource(plain("a é")),
+		new OriginalSource("a é", "file.js"),
+		new SourceMapSource("a é", "file.js", {
+			version: 3,
+			sources: ["file.js"],
+			names: [],
+			mappings: "AAAA",
+			file: "x",
+		}),
+		new ConcatSource("a ", new RawSource("é"), new RawSource(plain("!"))),
+		new PrefixSource("> ", "a é"),
+		new ReplaceSource(new RawSource("a x"), "r"),
+		new CachedSource(new RawSource("a é")),
+		new CachedSource(new ConcatSource("a ", new RawSource("é"))),
+		new CompatSource({ source: () => "a é" }),
+	];
 
-	it("defaults to Buffer", () => {
-		assert.strictEqual(getBufferOutputType(), "buffer");
-		assert.ok(Buffer.isBuffer(new RawSource("x").buffer()));
-		assert.ok(Buffer.isBuffer(new RawSource(plain("x")).buffer()));
-		assert.ok(Buffer.isBuffer(new RawSource(plain("x")).source()));
+	it("return the same bytes as buffer() / buffers()", () => {
+		for (const source of allSources()) {
+			const {name} = source.constructor;
+			const out = source.bytes();
+			assert.ok(out instanceof Uint8Array, name);
+			assert.deepStrictEqual(Buffer.from(out), Buffer.from(source.buffer()));
+			assert.strictEqual(out.length, source.size(), name);
+			const list = source.bytesList();
+			assert.ok(Array.isArray(list), name);
+			for (const item of list) assert.ok(item instanceof Uint8Array, name);
+			assert.deepStrictEqual(
+				Buffer.concat(list),
+				Buffer.concat(source.buffers()),
+				name,
+			);
+		}
 	});
 
-	it("wraps plain Uint8Array without copying", () => {
+	it("hand out the stored bytes without copying", () => {
+		const source = new RawSource(Buffer.from("hello"));
+		assert.strictEqual(source.bytes(), source.buffer());
+		const cached = new CachedSource(new RawSource("hello"));
+		assert.strictEqual(cached.bytes(), cached.bytes());
+	});
+
+	it("delegate to a source-like's own methods", () => {
+		const own = new Uint8Array([104, 105]);
+		const source = new CompatSource({
+			source: () => "unused",
+			bytes: () => own,
+			bytesList: () => [own],
+		});
+		assert.strictEqual(source.bytes(), own);
+		assert.deepStrictEqual(source.bytesList(), [own]);
+	});
+
+	it("keep buffer() returning a Buffer for plain Uint8Array input", () => {
 		const input = plain("hello");
 		const out = new RawSource(input).buffer();
 		assert.ok(Buffer.isBuffer(out));
 		assert.strictEqual(out.buffer, input.buffer);
 	});
 
-	it("hands out plain Uint8Array with 'uint8array'", () => {
-		setBufferOutputType("uint8array");
-		const sources = [
-			new RawSource("a é"),
-			new OriginalSource("a é", "file.js"),
-			new SourceMapSource("a é", "file.js", {
-				version: 3,
-				sources: ["file.js"],
-				names: [],
-				mappings: "AAAA",
-				file: "x",
-			}),
-			new ConcatSource("a ", new RawSource("é")),
-			new PrefixSource("> ", "a é"),
-			new ReplaceSource(new RawSource("a x"), "r"),
-			new CachedSource(new RawSource("a é")),
-		];
-		for (const source of sources) {
-			const out = /** @type {Uint8Array} */ (source.buffer());
-			assert.ok(out instanceof Uint8Array, source.constructor.name);
-			assert.ok(!Buffer.isBuffer(out), source.constructor.name);
-			for (const item of source.buffers()) {
-				assert.ok(!Buffer.isBuffer(item), source.constructor.name);
-			}
-			assert.strictEqual(source.size(), out.length);
-		}
-	});
-
-	it("hands out a zero-copy plain view of Buffer input with 'uint8array'", () => {
-		setBufferOutputType("uint8array");
-		const input = Buffer.from("hello");
-		const out = /** @type {Uint8Array} */ (new RawSource(input).buffer());
-		assert.ok(!Buffer.isBuffer(out));
-		assert.strictEqual(out.buffer, input.buffer);
-		assert.strictEqual(out.byteOffset, input.byteOffset);
-		assert.strictEqual(out.length, input.length);
-	});
-
-	it("hashes the same in both modes", () => {
-		const digest = (/** @type {() => CachedSource} */ create) => {
+	it("hash the same for Uint8Array and Buffer input", () => {
+		const digest = (/** @type {CachedSource} */ source) => {
 			const hash = crypto.createHash("md5");
-			create().updateHash(hash);
+			source.updateHash(hash);
 			return hash.digest("hex");
 		};
-		const create = () =>
-			new CachedSource(
-				new SourceMapSource(
-					plain("a é"),
-					"file.js",
-					plain(
-						JSON.stringify({
-							version: 3,
-							sources: ["file.js"],
-							names: [],
-							mappings: "AAAA",
-						}),
+		const map = JSON.stringify({
+			version: 3,
+			sources: ["file.js"],
+			names: [],
+			mappings: "AAAA",
+		});
+		assert.strictEqual(
+			digest(
+				new CachedSource(
+					new SourceMapSource(
+						plain("a é"),
+						"file.js",
+						plain(map),
+						plain("orig é"),
 					),
-					plain("orig é"),
 				),
-			);
-		const asBuffer = digest(create);
-		setBufferOutputType("uint8array");
-		assert.strictEqual(digest(create), asBuffer);
+			),
+			digest(
+				new CachedSource(new SourceMapSource("a é", "file.js", map, "orig é")),
+			),
+		);
 	});
 });
 
