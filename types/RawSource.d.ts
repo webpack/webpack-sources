@@ -39,6 +39,8 @@ declare class RawSource extends Source {
 		onSource: OnSource,
 		onName: OnName,
 	): GeneratedSourceInfo;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace RawSource {
 	export {

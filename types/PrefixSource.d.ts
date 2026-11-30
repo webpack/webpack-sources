@@ -28,6 +28,8 @@ declare class PrefixSource extends Source {
 		onSource: OnSource,
 		onName: OnName,
 	): GeneratedSourceInfo;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace PrefixSource {
 	export {

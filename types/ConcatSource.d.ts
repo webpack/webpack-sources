@@ -40,6 +40,8 @@ declare class ConcatSource extends Source {
 		onName: OnName,
 	): GeneratedSourceInfo;
 	_optimize(): void;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace ConcatSource {
 	export {

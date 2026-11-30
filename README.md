@@ -61,7 +61,10 @@ contract is a `Uint8Array`, so it does not rely on Node.js `Buffer` and works
 the same in browsers. In Node.js it returns the same object as `buffer()` (a
 `Buffer` is a `Uint8Array`), so it costs nothing extra.
 
-The default implementation returns `this.buffer()`.
+The default implementation returns `this.buffer()`. The built-in sources
+use the very same function for `bytes` and `buffer` (no extra call), so a
+subclass of a built-in source that overrides `buffer()` must override `bytes()`
+too (and `bytesList()` along with `buffers()`).
 
 #### `bytesList`
 

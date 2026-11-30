@@ -54,6 +54,8 @@ declare class OriginalSource extends Source {
 		onSource: OnSource,
 		_onName: OnName,
 	): GeneratedSourceInfo;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace OriginalSource {
 	export {

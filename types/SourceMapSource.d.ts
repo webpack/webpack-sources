@@ -94,6 +94,8 @@ declare class SourceMapSource extends Source {
 		onSource: OnSource,
 		onName: OnName,
 	): GeneratedSourceInfo;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace SourceMapSource {
 	export {

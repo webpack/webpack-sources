@@ -172,7 +172,7 @@ describe("bytes() / bytesList()", () => {
 
 	it("return the same bytes as buffer() / buffers()", () => {
 		for (const source of allSources()) {
-			const {name} = source.constructor;
+			const { name } = source.constructor;
 			const out = source.bytes();
 			assert.ok(out instanceof Uint8Array, name);
 			assert.deepStrictEqual(Buffer.from(out), Buffer.from(source.buffer()));
@@ -185,6 +185,21 @@ describe("bytes() / bytesList()", () => {
 				Buffer.concat(source.buffers()),
 				name,
 			);
+		}
+	});
+
+	it("are the very same functions as buffer() / buffers() on built-in sources", () => {
+		for (const Class of [
+			CachedSource,
+			ConcatSource,
+			OriginalSource,
+			PrefixSource,
+			RawSource,
+			ReplaceSource,
+			SourceMapSource,
+		]) {
+			assert.strictEqual(Class.prototype.bytes, Class.prototype.buffer);
+			assert.strictEqual(Class.prototype.bytesList, Class.prototype.buffers);
 		}
 	});
 
