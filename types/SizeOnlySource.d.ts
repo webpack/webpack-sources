@@ -13,6 +13,8 @@ declare class SizeOnlySource extends Source {
 	 */
 	_size: number;
 	_error(): Error;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace SizeOnlySource {
 	export { HashLike, MapOptions, RawSourceMap, SourceValue };

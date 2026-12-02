@@ -56,6 +56,8 @@ declare class ReplaceSource extends Source {
 		onSource: OnSource,
 		onName: OnName,
 	): GeneratedSourceInfo;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace ReplaceSource {
 	export {

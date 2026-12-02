@@ -79,6 +79,8 @@ declare class CachedSource extends Source {
 		onSource: OnSource,
 		onName: OnName,
 	): GeneratedSourceInfo;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace CachedSource {
 	export {

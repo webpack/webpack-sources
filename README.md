@@ -29,6 +29,8 @@ Source.prototype.buffer() -> Buffer
 ```
 
 Returns the represented source code as Buffer. Strings are converted to utf-8.
+Where `Buffer` does not exist (e.g. in browsers) it returns a `Uint8Array`.
+Prefer [`bytes`](#bytes) in new code.
 
 #### `buffers`
 
@@ -45,6 +47,37 @@ can accept an array of buffers (e.g. writing via `fs.createWriteStream` or
 `writev`) should prefer this method for better performance.
 
 The default implementation returns `[this.buffer()]`.
+
+#### `bytes`
+
+<!-- eslint-skip -->
+
+```typescript
+Source.prototype.bytes() -> Uint8Array
+```
+
+Returns the represented source code as utf-8 bytes. Unlike `buffer()`, the
+contract is a `Uint8Array`, so it does not rely on Node.js `Buffer` and works
+the same in browsers. In Node.js it returns the same object as `buffer()` (a
+`Buffer` is a `Uint8Array`), so it costs nothing extra.
+
+The default implementation returns `this.buffer()`. The built-in sources
+use the very same function for `bytes` and `buffer` (no extra call), so a
+subclass of a built-in source that overrides `buffer()` must override `bytes()`
+too (and `bytesList()` along with `buffers()`).
+
+#### `bytesList`
+
+<!-- eslint-skip -->
+
+```typescript
+Source.prototype.bytesList() -> Uint8Array[]
+```
+
+Like `bytes()`, but as an array of chunks, avoiding the join of composite
+sources, like `buffers()` does for `buffer()`.
+
+The default implementation returns `this.buffers()`.
 
 #### `size`
 
@@ -103,7 +136,7 @@ Represents source code without SourceMap.
 <!-- eslint-skip -->
 
 ```typescript
-new RawSource(sourceCode: String | Buffer)
+new RawSource(sourceCode: String | Buffer | Uint8Array)
 ```
 
 ## `OriginalSource`
@@ -114,7 +147,7 @@ Represents source code, which is a copy of the original file.
 
 ```typescript
 new OriginalSource(
-	sourceCode: String | Buffer,
+	sourceCode: String | Buffer | Uint8Array,
 	name: String,
 	scopeBindings?: Map<String, String>
 )
@@ -134,11 +167,11 @@ Represents source code with SourceMap, optionally having an additional SourceMap
 
 ```typescript
 new SourceMapSource(
-	sourceCode: String | Buffer,
+	sourceCode: String | Buffer | Uint8Array,
 	name: String,
-	sourceMap: Object | String | Buffer,
-	originalSource?: String | Buffer,
-	innerSourceMap?: Object | String | Buffer,
+	sourceMap: Object | String | Buffer | Uint8Array,
+	originalSource?: String | Buffer | Uint8Array,
+	innerSourceMap?: Object | String | Buffer | Uint8Array,
 	removeOriginalSource?: boolean
 )
 ```
@@ -190,7 +223,7 @@ Prefix every line of the decorated `Source` with a provided string.
 ```typescript
 new PrefixSource(
 	prefix: String,
-	source: Source | String | Buffer
+	source: Source | String | Buffer | Uint8Array
 )
 ```
 
@@ -288,10 +321,18 @@ Helpers for reading a source map.
 
 ```typescript
 util.sourceMap.originalPositionFor(
-	sourceMap: RawSourceMap | string | Buffer,
+	sourceMap: RawSourceMap | string | Buffer | Uint8Array,
 	line: number,
 	column: number,
 ): { source: string, line: number, column: number, name: string | null } | null
 ```
 
 Returns where a generated position came from: the closest mapping at or before `column` on `line`, or `null` when nothing maps there. Lines count from one and columns from zero, on both sides. `source` is joined with the map's `sourceRoot`. It decodes the whole map, so it suits a one-off lookup such as an error location.
+
+## Bytes and `Buffer`
+
+Any `Uint8Array` (a `Buffer` is one) is accepted wherever bytes are accepted,
+and nothing requires `Buffer`, so the package runs in browsers without
+polyfills. Where `Buffer` exists, it is used for encoding, byte length and
+concatenation, as it is faster there. Otherwise strings are encoded with
+`TextEncoder` and decoded with `TextDecoder`.

@@ -10,6 +10,8 @@ export = CompatSource;
  * @property {() => SourceValue} source source
  * @property {(() => Buffer)=} buffer buffer
  * @property {(() => Buffer[])=} buffers buffers
+ * @property {(() => Uint8Array)=} bytes bytes
+ * @property {(() => Uint8Array[])=} bytesList list of bytes
  * @property {(() => number)=} size size
  * @property {((options?: MapOptions) => RawSourceMap | null)=} map map
  * @property {((options?: MapOptions) => SourceAndMap)=} sourceAndMap source and map
@@ -62,6 +64,14 @@ type SourceLike = {
 	 * buffers
 	 */
 	buffers?: (() => Buffer[]) | undefined;
+	/**
+	 * bytes
+	 */
+	bytes?: (() => Uint8Array) | undefined;
+	/**
+	 * list of bytes
+	 */
+	bytesList?: (() => Uint8Array[]) | undefined;
 	/**
 	 * size
 	 */

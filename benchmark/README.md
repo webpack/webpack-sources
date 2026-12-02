@@ -89,17 +89,18 @@ stable than per-call timing for sub-microsecond work.
 
 ### Per source class
 
-| Case                | What it measures                                                                |
-| ------------------- | ------------------------------------------------------------------------------- |
-| `raw-source`        | `RawSource` constructor, string/buffer accessors, streamChunks, updateHash      |
-| `original-source`   | `OriginalSource` map/sourceAndMap/streamChunks across columns on/off combos     |
-| `replace-source`    | `ReplaceSource` source/map/streamChunks for no, few, and many replacements      |
-| `concat-source`     | `ConcatSource` \_optimize, source/buffer/map, nested flattening, hash           |
-| `prefix-source`     | `PrefixSource` delegation + newline prefix rewriting                            |
-| `source-map-source` | `SourceMapSource` full + lines-only streamChunks, including combined inner maps |
-| `cached-source`     | `CachedSource` cold vs warm, plus `getCachedData()` round-trip                  |
-| `compat-source`     | `CompatSource` delegation vs `Source.prototype` fallback paths                  |
-| `size-only-source`  | `SizeOnlySource` constructor, `size()`, and the throw paths for other accessors |
+| Case                | What it measures                                                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `raw-source`        | `RawSource` constructor, string/buffer accessors, streamChunks, updateHash                                        |
+| `original-source`   | `OriginalSource` map/sourceAndMap/streamChunks across columns on/off combos                                       |
+| `replace-source`    | `ReplaceSource` source/map/streamChunks for no, few, and many replacements                                        |
+| `concat-source`     | `ConcatSource` \_optimize, source/buffer/map, nested flattening, hash                                             |
+| `prefix-source`     | `PrefixSource` delegation + newline prefix rewriting                                                              |
+| `source-map-source` | `SourceMapSource` full + lines-only streamChunks, including combined inner maps                                   |
+| `cached-source`     | `CachedSource` cold vs warm, plus `getCachedData()` round-trip                                                    |
+| `compat-source`     | `CompatSource` delegation vs `Source.prototype` fallback paths                                                    |
+| `size-only-source`  | `SizeOnlySource` constructor, `size()`, and the throw paths for other accessors                                   |
+| `bytes`             | `bytes()` / `bytesList()` next to their `buffer()` / `buffers()` twins, and plain `Uint8Array` (non-Buffer) input |
 
 ### Per helper module
 
@@ -164,6 +165,7 @@ two complementary entry points per case:
 | `cached-source`     | Cold vs warm `sourceAndMap` (cold populates `_cachedSource`/`_cachedBuffer`/`_cachedMaps`; warm returns references), `getCachedData()` BufferedMap allocation, and constructor-from-cached path.                                                                                                                                                       |
 | `compat-source`     | Wrapper construction over Source instances, delegated `source()`/`map()`, and the `CompatSource.from()` short-circuit when the input is already a Source.                                                                                                                                                                                              |
 | `size-only-source`  | Minimal constructor allocation — included so accidental growth on the smallest Source surfaces in the dashboard.                                                                                                                                                                                                                                       |
+| `bytes`             | `bytes()` / `bytesList()` allocate exactly what `buffer()` / `buffers()` do, and a plain `Uint8Array` input costs one small Buffer view at construction, never a copy.                                                                                                                                                                                 |
 
 ## Adding a new case
 
