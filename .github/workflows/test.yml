@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: npm
@@ -74,7 +74,7 @@ jobs:
             }
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           architecture: ${{ steps.calculate_architecture.outputs.result }}
@@ -95,13 +95,27 @@ jobs:
 
           npm config set progress false
 
+          # npm 6-8 on Windows sometimes fails with `EEXIST` on a file in
+          # its cache's `_cacache/tmp` (or `EPERM`/`EBUSY` on one being
+          # renamed), which fails the job on a step that has nothing to do
+          # with the change. Retry with a clean cache.
+          retry() {
+            for attempt in 1 2 3; do
+              "$@" && return 0
+              echo "::warning::'$*' failed (attempt $attempt), retrying with a clean npm cache"
+              npm cache clean --force || true
+              sleep $((attempt * 5))
+            done
+            "$@"
+          }
+
           if [ "${{ matrix.node-version }}" = "10.x" ]; then
-            yarn add -D jest@27 --ignore-scripts --ignore-engines
+            retry yarn add -D jest@27 --ignore-scripts --ignore-engines
           elif [ "${{ matrix.node-version }}" = "12.x" ] || [ "${{ matrix.node-version }}" = "14.x" ]; then
-            npm install -g npm@7
-            npm install --save-dev jest@27
+            retry npm install -g npm@7
+            retry npm install --save-dev jest@27
           else
-            npm install --save-dev jest@27
+            retry npm install --save-dev jest@27
           fi
         if: matrix.node-version == '10.x' || matrix.node-version == '12.x' || matrix.node-version == '14.x' || matrix.node-version == '16.x'
 
