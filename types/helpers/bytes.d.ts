@@ -29,7 +29,13 @@ export const concatBytesStored: (list: Uint8Array[]) => Buffer;
  * @returns {number} utf8 byte length
  */
 export function countUtf8Bytes(str: string): number;
-/** @type {(bytes: Uint8Array) => string} */
+/**
+ * Decodes utf8 bytes. Where `Buffer` exists it decodes with `Buffer`: it is
+ * faster than `TextDecoder` for small inputs, and `toString()` without
+ * arguments (utf8) skips the encoding lookup. Sources inline the `Buffer`
+ * branch on their stored bytes, which are always a `Buffer` there.
+ * @type {(bytes: Uint8Array) => string}
+ */
 export const decodeUtf8: (bytes: Uint8Array) => string;
 /** @type {(str: string) => Uint8Array} */
 export const encodeUtf8: (str: string) => Uint8Array;
