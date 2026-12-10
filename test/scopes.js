@@ -614,7 +614,7 @@ describe("scopes through cached compositions", () => {
 			it("replays the same field without streaming a module again", () => {
 				const { cache, reuse } = recordingCache();
 				const first = REQUESTS.map(([, , get], i) =>
-					get(i === 0 ? build(cache) : build(reuse())),
+					get(build(i === 0 ? cache : reuse())),
 				);
 				const streams = countStreams(() => {
 					for (let round = 0; round < 2; round++) {
@@ -656,7 +656,7 @@ describe("scopes through cached compositions", () => {
 				it(`keeps the field when ${how}`, () => {
 					const { cache, reuse, instances } = recordingCache();
 					for (const [i, [, , get]] of REQUESTS.entries()) {
-						get(i === 0 ? build(cache) : build(reuse()));
+						get(build(i === 0 ? cache : reuse()));
 					}
 					const data = prepare(
 						instances.map((instance) => instance.getCachedData()),

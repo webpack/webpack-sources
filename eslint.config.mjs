@@ -6,14 +6,26 @@ export default defineConfig([
 		extends: [config],
 		rules: {
 			"n/prefer-node-protocol": "off",
+			// `@typedef {import(...)} X` aliases are how the modules re-export
+			// types (they end up in `types/*.d.ts`, e.g. `RawSourceMap` and
+			// `CachedData` in `types/index.d.ts`); an `@import` is not exported.
+			"webpack/prefer-import-tag": "off",
+		},
+	},
+	{
+		// Tests and benchmarks call `Source#map()` only for the work it does;
+		// the rule takes it for `Array#map()`.
+		files: ["test/**/*.js", "benchmark/**/*.{js,mjs}"],
+		rules: {
+			"unicorn/no-unused-builtin-method-return": "off",
 		},
 	},
 	{
 		// `@changesets/*` packages are ESM-only and expose just an `exports`
-		// map, which the `import` plugin's resolver can't follow.
+		// map, which the `import-x` plugin's resolver can't follow.
 		files: [".changeset/**/*.mjs"],
 		rules: {
-			"import/no-unresolved": ["error", { ignore: ["^@changesets/"] }],
+			"import-x/no-unresolved": ["error", { ignore: ["^@changesets/"] }],
 		},
 	},
 	{

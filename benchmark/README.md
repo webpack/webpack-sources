@@ -54,7 +54,7 @@ directly (wall-clock mode).
 
 ## Layout
 
-```
+```text
 benchmark/
 ├── run.mjs                     # entry point: discovers cases, runs bench
 ├── with-codspeed.mjs           # CodSpeed <-> tinybench bridge

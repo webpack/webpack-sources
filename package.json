@@ -39,19 +39,19 @@
     "release": "changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "@changesets/get-github-info": "^1.0.1",
     "@codspeed/core": "^6.1.1",
     "del-cli": "^8.0.1",
-    "eslint": "^9.39.5",
-    "eslint-config-webpack": "^4.14.0",
+    "eslint": "^10.16.0",
+    "eslint-config-webpack": "^5.1.1",
     "jest": "^30.5.2",
-    "prettier": "^3.9.9",
+    "prettier": "^3.10.2",
     "source-map": "^0.8.0",
     "sourcemap-validator": "^2.1.0",
-    "tinybench": "^6.0.0",
+    "tinybench": "^6.2.5",
     "typescript": "^6.0.2",
-    "webpack": "^5.107.2"
+    "webpack": "^5.113.0"
   },
   "engines": {
     "node": ">=10.13.0"
