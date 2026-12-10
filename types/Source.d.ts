@@ -41,6 +41,9 @@ declare class Source {
 	 */
 	source(): SourceValue;
 	/**
+	 * The represented code as utf8 bytes, as a Node.js `Buffer` (a plain
+	 * `Uint8Array` where `Buffer` does not exist, e.g. in browsers).
+	 * Prefer {@link Source#bytes} in new code.
 	 * @returns {Buffer} buffer
 	 */
 	buffer(): Buffer;
@@ -48,6 +51,26 @@ declare class Source {
 	 * @returns {Buffer[]} buffers
 	 */
 	buffers(): Buffer[];
+	/**
+	 * The represented code as utf8 bytes. Unlike {@link Source#buffer}, the
+	 * contract is a `Uint8Array`, so nothing may rely on `Buffer` methods. In
+	 * Node.js the result is the same `Buffer` object `buffer()` returns (a
+	 * `Buffer` is a `Uint8Array`), so it costs nothing extra.
+	 *
+	 * The built-in sources use the very same function for `bytes` and
+	 * `buffer` (and for `bytesList` and `buffers`), so a subclass of one of
+	 * them that overrides `buffer()` / `buffers()` must override `bytes()` /
+	 * `bytesList()` too. This base implementation delegates, so direct
+	 * subclasses of `Source` get them for free.
+	 * @returns {Uint8Array} bytes
+	 */
+	bytes(): Uint8Array;
+	/**
+	 * Like {@link Source#bytes}, but as a list of chunks, which avoids joining
+	 * the children of composite sources (see {@link Source#buffers}).
+	 * @returns {Uint8Array[]} list of bytes
+	 */
+	bytesList(): Uint8Array[];
 	/**
 	 * @returns {number} size
 	 */

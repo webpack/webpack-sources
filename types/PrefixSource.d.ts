@@ -2,9 +2,9 @@ export = PrefixSource;
 declare class PrefixSource extends Source {
 	/**
 	 * @param {string} prefix prefix
-	 * @param {string | Buffer | Source} source source
+	 * @param {string | Uint8Array | Source} source source
 	 */
-	constructor(prefix: string, source: string | Buffer | Source);
+	constructor(prefix: string, source: string | Uint8Array | Source);
 	/**
 	 * @type {string}
 	 */
@@ -28,6 +28,8 @@ declare class PrefixSource extends Source {
 		onSource: OnSource,
 		onName: OnName,
 	): GeneratedSourceInfo;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace PrefixSource {
 	export {

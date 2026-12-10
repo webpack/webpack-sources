@@ -12,19 +12,19 @@ export = SourceMapSource;
 /** @typedef {import("./helpers/streamChunks").Options} Options */
 declare class SourceMapSource extends Source {
 	/**
-	 * @param {string | Buffer} value value
+	 * @param {string | Uint8Array} value value
 	 * @param {string} name name
-	 * @param {string | Buffer | RawSourceMap=} sourceMap source map
-	 * @param {SourceValue=} originalSource original source
-	 * @param {(null | string | Buffer | RawSourceMap)=} innerSourceMap inner source map
+	 * @param {string | Uint8Array | RawSourceMap=} sourceMap source map
+	 * @param {string | Uint8Array=} originalSource original source
+	 * @param {(null | string | Uint8Array | RawSourceMap)=} innerSourceMap inner source map
 	 * @param {boolean=} removeOriginalSource do remove original source
 	 */
 	constructor(
-		value: string | Buffer,
+		value: string | Uint8Array,
 		name: string,
-		sourceMap?: (string | Buffer | RawSourceMap) | undefined,
-		originalSource?: SourceValue | undefined,
-		innerSourceMap?: (null | string | Buffer | RawSourceMap) | undefined,
+		sourceMap?: (string | Uint8Array | RawSourceMap) | undefined,
+		originalSource?: (string | Uint8Array) | undefined,
+		innerSourceMap?: (null | string | Uint8Array | RawSourceMap) | undefined,
 		removeOriginalSource?: boolean | undefined,
 	);
 	/**
@@ -105,6 +105,8 @@ declare class SourceMapSource extends Source {
 		onSource: OnSource,
 		onName: OnName,
 	): GeneratedSourceInfo;
+	bytes: () => Buffer;
+	bytesList: () => Buffer[];
 }
 declare namespace SourceMapSource {
 	export {

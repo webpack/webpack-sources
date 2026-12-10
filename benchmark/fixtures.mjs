@@ -26,6 +26,10 @@ export const fixtureBuffer = Buffer.from(fixtureCode, "utf8");
 export const fixtureMapString = JSON.stringify(fixtureMap);
 export const fixtureMapBuffer = Buffer.from(fixtureMapString, "utf8");
 
+// Plain `Uint8Array` copies (not `Buffer`), for the typed-array input paths.
+export const fixtureBytes = new Uint8Array(fixtureBuffer);
+export const fixtureMapBytes = new Uint8Array(fixtureMapBuffer);
+
 // Synthetic multi-line source (~20k lines). Exercises scan-heavy paths
 // (splitIntoLines, OriginalSource column walking, etc.).
 export const bigSource = Array.from(
