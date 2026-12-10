@@ -4,13 +4,6 @@ import config from "eslint-config-webpack";
 export default defineConfig([
 	{
 		extends: [config],
-		rules: {
-			"n/prefer-node-protocol": "off",
-			// `@typedef {import(...)} X` aliases are how the modules re-export
-			// types (they end up in `types/*.d.ts`, e.g. `RawSourceMap` and
-			// `CachedData` in `types/index.d.ts`); an `@import` is not exported.
-			"webpack/prefer-import-tag": "off",
-		},
 	},
 	{
 		// Tests and benchmarks call `Source#map()` only for the work it does;

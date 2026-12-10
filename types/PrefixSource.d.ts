@@ -23,39 +23,14 @@ declare class PrefixSource extends Source {
 	 * @returns {GeneratedSourceInfo} generated source info
 	 */
 	streamChunks(
-		options: Options,
-		onChunk: OnChunk,
-		onSource: OnSource,
-		onName: OnName,
+		options: streamChunks.Options,
+		onChunk: streamChunks.OnChunk,
+		onSource: streamChunks.OnSource,
+		onName: streamChunks.OnName,
 	): GeneratedSourceInfo;
 	bytes: () => Buffer;
 	bytesList: () => Buffer[];
 }
-declare namespace PrefixSource {
-	export {
-		ClearCacheOptions,
-		HashLike,
-		MapOptions,
-		RawSourceMap,
-		SourceAndMap,
-		SourceValue,
-		GeneratedSourceInfo,
-		OnChunk,
-		OnName,
-		OnSource,
-		Options,
-	};
-}
 import Source = require("./Source");
-type ClearCacheOptions = import("./Source").ClearCacheOptions;
-type HashLike = import("./Source").HashLike;
-type MapOptions = import("./Source").MapOptions;
-type RawSourceMap = import("./Source").RawSourceMap;
-type SourceAndMap = import("./Source").SourceAndMap;
-type SourceValue = import("./Source").SourceValue;
-type GeneratedSourceInfo =
-	import("./helpers/getGeneratedSourceInfo").GeneratedSourceInfo;
-type OnChunk = import("./helpers/streamChunks").OnChunk;
-type OnName = import("./helpers/streamChunks").OnName;
-type OnSource = import("./helpers/streamChunks").OnSource;
-type Options = import("./helpers/streamChunks").Options;
+import streamChunks = require("./helpers/streamChunks");
+import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";

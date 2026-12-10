@@ -7,7 +7,7 @@ const BatchedHash = require("webpack/lib/util/hash/BatchedHash");
 const createMd4 = require("webpack/lib/util/hash/md4");
 const createXXHash64 = require("webpack/lib/util/hash/xxhash64");
 
-/** @typedef {import("../lib/Source").RawSourceMap} RawSourceMap */
+/** @import { RawSourceMap } from "../lib/Source.js" */
 
 const { OriginalSource } = require("../");
 const {

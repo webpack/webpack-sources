@@ -60,7 +60,7 @@ declare class CachedSource extends Source {
 	 * @param {BufferEntry} cacheEntry cache entry
 	 * @returns {null | RawSourceMap} raw source map
 	 */
-	_getMapFromCacheEntry(cacheEntry: BufferEntry): null | RawSourceMap;
+	_getMapFromCacheEntry(cacheEntry: BufferEntry): null | Source.RawSourceMap;
 	/**
 	 * @returns {undefined | string} cached source
 	 */
@@ -83,40 +83,14 @@ declare class CachedSource extends Source {
 	bytesList: () => Buffer[];
 }
 declare namespace CachedSource {
-	export {
-		ClearCacheOptions,
-		HashLike,
-		MapOptions,
-		RawSourceMap,
-		SourceAndMap,
-		SourceValue,
-		GeneratedSourceInfo,
-		OnChunk,
-		OnName,
-		OnSource,
-		Options,
-		ScopeBindings,
-		BufferedMap,
-		ScopesReplay,
-		BufferEntry,
-		BufferedMaps,
-		CachedData,
-	};
+	export { BufferedMap, ScopesReplay, BufferEntry, BufferedMaps, CachedData };
 }
 import Source = require("./Source");
-type ClearCacheOptions = import("./Source").ClearCacheOptions;
-type HashLike = import("./Source").HashLike;
-type MapOptions = import("./Source").MapOptions;
-type RawSourceMap = import("./Source").RawSourceMap;
-type SourceAndMap = import("./Source").SourceAndMap;
-type SourceValue = import("./Source").SourceValue;
-type GeneratedSourceInfo =
-	import("./helpers/getGeneratedSourceInfo").GeneratedSourceInfo;
-type OnChunk = import("./helpers/streamChunks").OnChunk;
-type OnName = import("./helpers/streamChunks").OnName;
-type OnSource = import("./helpers/streamChunks").OnSource;
-type Options = import("./helpers/streamChunks").Options;
-type ScopeBindings = import("./helpers/streamChunks").ScopeBindings;
+import type { Options } from "./helpers/streamChunks.js";
+import type { OnChunk } from "./helpers/streamChunks.js";
+import type { OnSource } from "./helpers/streamChunks.js";
+import type { OnName } from "./helpers/streamChunks.js";
+import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
 type BufferedMap = {
 	/**
 	 * version
@@ -165,7 +139,7 @@ type ScopesReplay = {
 	names: number;
 };
 type BufferEntry = {
-	map?: null | RawSourceMap;
+	map?: null | Source.RawSourceMap;
 	bufferedMap?: null | BufferedMap;
 	scopes?: ScopesReplay;
 };
@@ -192,3 +166,4 @@ type CachedData = {
 	 */
 	hash?: (string | Buffer)[] | undefined;
 };
+import type { ScopeBindings } from "./helpers/streamChunks.js";

@@ -1,10 +1,5 @@
 export = CompatSource;
-/** @typedef {import("./Source").ClearCacheOptions} ClearCacheOptions */
-/** @typedef {import("./Source").HashLike} HashLike */
-/** @typedef {import("./Source").MapOptions} MapOptions */
-/** @typedef {import("./Source").RawSourceMap} RawSourceMap */
-/** @typedef {import("./Source").SourceAndMap} SourceAndMap */
-/** @typedef {import("./Source").SourceValue} SourceValue */
+/** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./Source.js" */
 /**
  * @typedef {object} SourceLike
  * @property {() => SourceValue} source source
@@ -34,28 +29,14 @@ declare class CompatSource extends Source {
 	_sourceLike: SourceLike;
 }
 declare namespace CompatSource {
-	export {
-		ClearCacheOptions,
-		HashLike,
-		MapOptions,
-		RawSourceMap,
-		SourceAndMap,
-		SourceValue,
-		SourceLike,
-	};
+	export { SourceLike };
 }
 import Source = require("./Source");
-type ClearCacheOptions = import("./Source").ClearCacheOptions;
-type HashLike = import("./Source").HashLike;
-type MapOptions = import("./Source").MapOptions;
-type RawSourceMap = import("./Source").RawSourceMap;
-type SourceAndMap = import("./Source").SourceAndMap;
-type SourceValue = import("./Source").SourceValue;
 type SourceLike = {
 	/**
 	 * source
 	 */
-	source: () => SourceValue;
+	source: () => Source.SourceValue;
 	/**
 	 * buffer
 	 */
@@ -79,19 +60,21 @@ type SourceLike = {
 	/**
 	 * map
 	 */
-	map?: ((options?: MapOptions) => RawSourceMap | null) | undefined;
+	map?:
+		((options?: Source.MapOptions) => Source.RawSourceMap | null) | undefined;
 	/**
 	 * source and map
 	 */
-	sourceAndMap?: ((options?: MapOptions) => SourceAndMap) | undefined;
+	sourceAndMap?:
+		((options?: Source.MapOptions) => Source.SourceAndMap) | undefined;
 	/**
 	 * hash updater
 	 */
-	updateHash?: ((hash: HashLike) => void) | undefined;
+	updateHash?: ((hash: Source.HashLike) => void) | undefined;
 	/**
 	 * clear cache
 	 */
 	clearCache?:
-		| ((options?: ClearCacheOptions, visited?: WeakSet<Source>) => void)
+		| ((options?: Source.ClearCacheOptions, visited?: WeakSet<Source>) => void)
 		| undefined;
 };

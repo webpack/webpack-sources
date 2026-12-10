@@ -1,4 +1,3 @@
-export type RawSourceMap = import("../Source").RawSourceMap;
 /**
  * Where a generated position came from: `line` counts from one, `column`
  * from zero, as in a stack trace.
@@ -21,7 +20,7 @@ export type OriginalPosition = {
 	 */
 	name: string | null;
 };
-/** @typedef {import("../Source").RawSourceMap} RawSourceMap */
+/** @import { RawSourceMap } from "../Source.js" */
 /**
  * Where a generated position came from: `line` counts from one, `column`
  * from zero, as in a stack trace.
@@ -45,3 +44,4 @@ export function originalPositionFor(
 	line: number,
 	column: number,
 ): OriginalPosition | null;
+import type { RawSourceMap } from "../Source.js";

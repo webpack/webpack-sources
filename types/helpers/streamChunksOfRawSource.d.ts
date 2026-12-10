@@ -1,16 +1,12 @@
-declare namespace _exports {
-	export { GeneratedSourceInfo, OnChunk, OnName, OnSource };
-}
 declare function _exports(
 	source: string,
 	onChunk: OnChunk,
 	onSource: OnSource,
 	onName: OnName,
 	finalSource: boolean,
-): GeneratedSourceInfo;
+): getGeneratedSourceInfo.GeneratedSourceInfo;
 export = _exports;
-type GeneratedSourceInfo =
-	import("./getGeneratedSourceInfo").GeneratedSourceInfo;
-type OnChunk = import("./streamChunks").OnChunk;
-type OnName = import("./streamChunks").OnName;
-type OnSource = import("./streamChunks").OnSource;
+import type { OnChunk } from "./streamChunks.js";
+import type { OnSource } from "./streamChunks.js";
+import type { OnName } from "./streamChunks.js";
+import getGeneratedSourceInfo = require("./getGeneratedSourceInfo");
