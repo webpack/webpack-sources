@@ -28,8 +28,7 @@ import {
 	teardownCore,
 } from "@codspeed/core";
 
-/** @typedef {import("tinybench").Bench} Bench */
-/** @typedef {import("tinybench").Task} Task */
+/** @import { Bench, Task } from "tinybench" */
 /** @typedef {() => unknown | Promise<unknown>} Fn */
 /** @typedef {{ beforeAll?: Fn, afterAll?: Fn, beforeEach?: Fn, afterEach?: Fn }} HookOpts */
 
@@ -135,6 +134,58 @@ export function withCodSpeed(bench) {
 		};
 	};
 
+	// Two gc() passes: the first reclaims young-generation objects from the
+	// warmup loop, the second sweeps any old-generation references those
+	// young objects pinned. A single call leaves transient warmup
+	// allocations alive in old-gen and pollutes the per-task memory
+	// measurement that CodSpeed records.
+	//
+	// In simulation mode the body then runs once more, untimed. The first
+	// call after a full GC pays for refilling the emptied heap: allocation
+	// slow paths and cold-cache misses on fresh pages, measured with
+	// callgrind at +32% (`new RawSource(buffer)`) and +40%
+	// (`original-source: source()`) estimated cycles over a warm call.
+	// That cost has nothing to do with the code under test, and since
+	// CodSpeed simulates caches from the runner's CPU it moves with the
+	// hardware: a base/head pair measured on different CPUs reported 10-37%
+	// "regressions" on unchanged code. After one call the measured call
+	// costs the same as a warm one.
+	// Memory mode is left as is: the extra call would allocate.
+	const warmAfterGc = mode === "simulation";
+
+	/**
+	 * @param {Task} task task
+	 * @param {TaskMeta} m task meta
+	 * @param {HookOpts} hooks hooks
+	 * @returns {Promise<void>} resolves when the measured call can start
+	 */
+	const prepareMeasuredRun = async (task, m, hooks) => {
+		if (hooks.beforeEach) await hooks.beforeEach.call(task);
+		global.gc?.();
+		global.gc?.();
+		if (warmAfterGc) {
+			await m.fn();
+			if (hooks.afterEach) await hooks.afterEach.call(task);
+			if (hooks.beforeEach) await hooks.beforeEach.call(task);
+		}
+	};
+
+	/**
+	 * @param {Task} task task
+	 * @param {TaskMeta} m task meta
+	 * @param {HookOpts} hooks hooks
+	 */
+	const prepareMeasuredRunSync = (task, m, hooks) => {
+		if (hooks.beforeEach) hooks.beforeEach.call(task);
+		global.gc?.();
+		global.gc?.();
+		if (warmAfterGc) {
+			m.fn();
+			if (hooks.afterEach) hooks.afterEach.call(task);
+			if (hooks.beforeEach) hooks.beforeEach.call(task);
+		}
+	};
+
 	bench.run = async () => {
 		setup();
 		for (const task of bench.tasks) {
@@ -153,14 +204,7 @@ export function withCodSpeed(bench) {
 			}
 
 			// Instrumented run.
-			if (hooks.beforeEach) await hooks.beforeEach.call(task);
-			// Two gc() passes: the first reclaims young-generation objects
-			// from the warmup loop, the second sweeps any old-generation
-			// references those young objects pinned. A single call leaves
-			// transient warmup allocations alive in old-gen and pollutes
-			// the per-task memory measurement that CodSpeed records.
-			global.gc?.();
-			global.gc?.();
+			await prepareMeasuredRun(task, m, hooks);
 			InstrumentHooks.startBenchmark();
 			await wrapFrame(m.fn, true)();
 			InstrumentHooks.stopBenchmark();
@@ -192,10 +236,7 @@ export function withCodSpeed(bench) {
 				if (hooks.afterEach) hooks.afterEach.call(task);
 			}
 
-			if (hooks.beforeEach) hooks.beforeEach.call(task);
-			// See the async path above for why we collect twice.
-			global.gc?.();
-			global.gc?.();
+			prepareMeasuredRunSync(task, m, hooks);
 			InstrumentHooks.startBenchmark();
 			wrapFrame(m.fn, false)();
 			InstrumentHooks.stopBenchmark();

@@ -1,5 +1,5 @@
 export = getName;
-/** @typedef {import("../Source").RawSourceMap} RawSourceMap */
+/** @import { RawSourceMap } from "../Source.js" */
 /**
  * @param {RawSourceMap} sourceMap source map
  * @param {number} index index
@@ -9,7 +9,4 @@ declare function getName(
 	sourceMap: RawSourceMap,
 	index: number,
 ): string | undefined | null;
-declare namespace getName {
-	export { RawSourceMap };
-}
-type RawSourceMap = import("../Source").RawSourceMap;
+import type { RawSourceMap } from "../Source.js";

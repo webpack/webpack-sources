@@ -3,7 +3,7 @@
 const assert = require("assert");
 const crypto = require("crypto");
 const { describe, it } = require("node:test");
-/** @typedef {import("../lib/Source").RawSourceMap} RawSourceMap */
+/** @import { RawSourceMap } from "../lib/Source.js" */
 
 const validate = require("sourcemap-validator");
 const { ReplaceSource } = require("../");

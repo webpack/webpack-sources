@@ -1,15 +1,7 @@
 export = SourceMapSource;
-/** @typedef {import("./Source").ClearCacheOptions} ClearCacheOptions */
-/** @typedef {import("./Source").HashLike} HashLike */
-/** @typedef {import("./Source").MapOptions} MapOptions */
-/** @typedef {import("./Source").RawSourceMap} RawSourceMap */
-/** @typedef {import("./Source").SourceAndMap} SourceAndMap */
-/** @typedef {import("./Source").SourceValue} SourceValue */
-/** @typedef {import("./helpers/getGeneratedSourceInfo").GeneratedSourceInfo} GeneratedSourceInfo */
-/** @typedef {import("./helpers/streamChunks").OnChunk} OnChunk */
-/** @typedef {import("./helpers/streamChunks").OnName} OnName */
-/** @typedef {import("./helpers/streamChunks").OnSource} OnSource */
-/** @typedef {import("./helpers/streamChunks").Options} Options */
+/** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./Source.js" */
+/** @import { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js" */
+/** @import { OnChunk, OnName, OnSource, Options } from "./helpers/streamChunks.js" */
 declare class SourceMapSource extends Source {
 	/**
 	 * @param {string | Uint8Array} value value
@@ -22,9 +14,10 @@ declare class SourceMapSource extends Source {
 	constructor(
 		value: string | Uint8Array,
 		name: string,
-		sourceMap?: (string | Uint8Array | RawSourceMap) | undefined,
+		sourceMap?: (string | Uint8Array | Source.RawSourceMap) | undefined,
 		originalSource?: (string | Uint8Array) | undefined,
-		innerSourceMap?: (null | string | Uint8Array | RawSourceMap) | undefined,
+		innerSourceMap?:
+			(null | string | Uint8Array | Source.RawSourceMap) | undefined,
 		removeOriginalSource?: boolean | undefined,
 	);
 	/**
@@ -40,7 +33,7 @@ declare class SourceMapSource extends Source {
 	/**
 	 * @type {undefined | RawSourceMap}
 	 */
-	_sourceMapAsObject: undefined | RawSourceMap;
+	_sourceMapAsObject: undefined | Source.RawSourceMap;
 	/**
 	 * @type {undefined | string}
 	 */
@@ -56,7 +49,7 @@ declare class SourceMapSource extends Source {
 	/**
 	 * @type {undefined | RawSourceMap}
 	 */
-	_innerSourceMapAsObject: undefined | RawSourceMap;
+	_innerSourceMapAsObject: undefined | Source.RawSourceMap;
 	/**
 	 * @type {undefined | string}
 	 */
@@ -108,31 +101,9 @@ declare class SourceMapSource extends Source {
 	bytes: () => Buffer;
 	bytesList: () => Buffer[];
 }
-declare namespace SourceMapSource {
-	export {
-		ClearCacheOptions,
-		HashLike,
-		MapOptions,
-		RawSourceMap,
-		SourceAndMap,
-		SourceValue,
-		GeneratedSourceInfo,
-		OnChunk,
-		OnName,
-		OnSource,
-		Options,
-	};
-}
 import Source = require("./Source");
-type ClearCacheOptions = import("./Source").ClearCacheOptions;
-type HashLike = import("./Source").HashLike;
-type MapOptions = import("./Source").MapOptions;
-type RawSourceMap = import("./Source").RawSourceMap;
-type SourceAndMap = import("./Source").SourceAndMap;
-type SourceValue = import("./Source").SourceValue;
-type GeneratedSourceInfo =
-	import("./helpers/getGeneratedSourceInfo").GeneratedSourceInfo;
-type OnChunk = import("./helpers/streamChunks").OnChunk;
-type OnName = import("./helpers/streamChunks").OnName;
-type OnSource = import("./helpers/streamChunks").OnSource;
-type Options = import("./helpers/streamChunks").Options;
+import type { Options } from "./helpers/streamChunks.js";
+import type { OnChunk } from "./helpers/streamChunks.js";
+import type { OnSource } from "./helpers/streamChunks.js";
+import type { OnName } from "./helpers/streamChunks.js";
+import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";

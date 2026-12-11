@@ -1,7 +1,5 @@
 declare namespace _exports {
 	export {
-		Source,
-		GeneratedSourceInfo,
 		OnChunk,
 		ScopeBindings,
 		OnSource,
@@ -19,9 +17,6 @@ declare function _exports(
 	onName: OnName,
 ): GeneratedSourceInfo;
 export = _exports;
-type Source = import("../Source");
-type GeneratedSourceInfo =
-	import("./getGeneratedSourceInfo").GeneratedSourceInfo;
 type OnChunk = (
 	chunk: string | undefined,
 	generatedLine: number,
@@ -54,3 +49,5 @@ type StreamChunksFunction = (
 type SourceMaybeWithStreamChunksFunction = Source & {
 	streamChunks?: StreamChunksFunction;
 };
+import type { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js";
+import type Source from "../Source.js";

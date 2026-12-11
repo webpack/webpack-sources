@@ -4,16 +4,21 @@ import config from "eslint-config-webpack";
 export default defineConfig([
 	{
 		extends: [config],
+	},
+	{
+		// Tests and benchmarks call `Source#map()` only for the work it does;
+		// the rule takes it for `Array#map()`.
+		files: ["test/**/*.js", "benchmark/**/*.{js,mjs}"],
 		rules: {
-			"n/prefer-node-protocol": "off",
+			"unicorn/no-unused-builtin-method-return": "off",
 		},
 	},
 	{
 		// `@changesets/*` packages are ESM-only and expose just an `exports`
-		// map, which the `import` plugin's resolver can't follow.
+		// map, which the `import-x` plugin's resolver can't follow.
 		files: [".changeset/**/*.mjs"],
 		rules: {
-			"import/no-unresolved": ["error", { ignore: ["^@changesets/"] }],
+			"import-x/no-unresolved": ["error", { ignore: ["^@changesets/"] }],
 		},
 	},
 	{

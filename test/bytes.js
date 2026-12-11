@@ -23,7 +23,7 @@ const SAMPLES = [
 	"latin1 é ü ß\n",
 	"bmp 中文 €\n",
 	"astral 😀 𝄞\n",
-	"﻿leading bom",
+	"\u{FEFF}leading bom",
 	"lone high \uD800 surrogate",
 	"lone low \uDC00 surrogate",
 	"high at end \uD83D",
@@ -153,7 +153,10 @@ describe("bytes helpers", () => {
 			});
 
 			it("keeps a leading BOM when decoding", () => {
-				assert.strictEqual(helpers.decodeUtf8(Buffer.from("﻿x", "utf8")), "﻿x");
+				assert.strictEqual(
+					helpers.decodeUtf8(Buffer.from("\u{FEFF}x", "utf8")),
+					"\u{FEFF}x",
+				);
 			});
 
 			it("decodes invalid utf8 like Buffer", () => {
@@ -391,7 +394,7 @@ describe("Uint8Array input", () => {
 		const data = cached.getCachedData();
 		const restored = new CachedSource(original, {
 			...data,
-			buffer: /** @type {Buffer} */ (new Uint8Array(data.buffer)),
+			buffer: /** @type {Buffer} */ (Uint8Array.from(data.buffer)),
 		});
 		assert.strictEqual(restored.source(), "a é\nb");
 		assert.ok(Buffer.isBuffer(restored.buffer()));

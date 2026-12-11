@@ -20,11 +20,9 @@ const {
 	encodeScopes,
 } = require("../lib/helpers/scopes");
 
-/** @typedef {import("../lib/Source").MapOptions} MapOptions */
-/** @typedef {import("../lib/Source").RawSourceMap} RawSourceMap */
-/** @typedef {import("../lib/helpers/streamChunks").ScopeBindings} ScopeBindings */
-/** @typedef {import("../lib/Source")} Source */
-/** @typedef {import("../lib/CachedSource").CachedData} CachedData */
+/** @import Source, { MapOptions, RawSourceMap } from "../lib/Source.js" */
+/** @import { ScopeBindings } from "../lib/helpers/streamChunks.js" */
+/** @import { CachedData } from "../lib/CachedSource.js" */
 
 /**
  * @param {{ map: (options?: MapOptions) => RawSourceMap | null }} source source
@@ -614,7 +612,7 @@ describe("scopes through cached compositions", () => {
 			it("replays the same field without streaming a module again", () => {
 				const { cache, reuse } = recordingCache();
 				const first = REQUESTS.map(([, , get], i) =>
-					get(i === 0 ? build(cache) : build(reuse())),
+					get(build(i === 0 ? cache : reuse())),
 				);
 				const streams = countStreams(() => {
 					for (let round = 0; round < 2; round++) {
@@ -656,7 +654,7 @@ describe("scopes through cached compositions", () => {
 				it(`keeps the field when ${how}`, () => {
 					const { cache, reuse, instances } = recordingCache();
 					for (const [i, [, , get]] of REQUESTS.entries()) {
-						get(i === 0 ? build(cache) : build(reuse()));
+						get(build(i === 0 ? cache : reuse()));
 					}
 					const data = prepare(
 						instances.map((instance) => instance.getCachedData()),

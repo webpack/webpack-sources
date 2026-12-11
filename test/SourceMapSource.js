@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("assert");
-/** @typedef {import("../lib/Source").RawSourceMap} RawSourceMap */
+/** @import { RawSourceMap } from "../lib/Source.js" */
 
 const crypto = require("crypto");
 const fs = require("fs");

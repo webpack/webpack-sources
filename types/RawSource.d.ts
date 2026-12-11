@@ -42,29 +42,9 @@ declare class RawSource extends Source {
 	bytes: () => Buffer;
 	bytesList: () => Buffer[];
 }
-declare namespace RawSource {
-	export {
-		ClearCacheOptions,
-		HashLike,
-		MapOptions,
-		RawSourceMap,
-		SourceValue,
-		GeneratedSourceInfo,
-		OnChunk,
-		OnName,
-		OnSource,
-		Options,
-	};
-}
 import Source = require("./Source");
-type ClearCacheOptions = import("./Source").ClearCacheOptions;
-type HashLike = import("./Source").HashLike;
-type MapOptions = import("./Source").MapOptions;
-type RawSourceMap = import("./Source").RawSourceMap;
-type SourceValue = import("./Source").SourceValue;
-type GeneratedSourceInfo =
-	import("./helpers/getGeneratedSourceInfo").GeneratedSourceInfo;
-type OnChunk = import("./helpers/streamChunks").OnChunk;
-type OnName = import("./helpers/streamChunks").OnName;
-type OnSource = import("./helpers/streamChunks").OnSource;
-type Options = import("./helpers/streamChunks").Options;
+import type { Options } from "./helpers/streamChunks.js";
+import type { OnChunk } from "./helpers/streamChunks.js";
+import type { OnSource } from "./helpers/streamChunks.js";
+import type { OnName } from "./helpers/streamChunks.js";
+import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";

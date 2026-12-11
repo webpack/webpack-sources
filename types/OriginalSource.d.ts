@@ -1,16 +1,7 @@
 export = OriginalSource;
-/** @typedef {import("./Source").ClearCacheOptions} ClearCacheOptions */
-/** @typedef {import("./Source").HashLike} HashLike */
-/** @typedef {import("./Source").MapOptions} MapOptions */
-/** @typedef {import("./Source").RawSourceMap} RawSourceMap */
-/** @typedef {import("./Source").SourceAndMap} SourceAndMap */
-/** @typedef {import("./Source").SourceValue} SourceValue */
-/** @typedef {import("./helpers/getGeneratedSourceInfo").GeneratedSourceInfo} GeneratedSourceInfo */
-/** @typedef {import("./helpers/streamChunks").OnChunk} OnChunk */
-/** @typedef {import("./helpers/streamChunks").OnName} OnName */
-/** @typedef {import("./helpers/streamChunks").OnSource} OnSource */
-/** @typedef {import("./helpers/streamChunks").Options} Options */
-/** @typedef {import("./helpers/streamChunks").ScopeBindings} ScopeBindings */
+/** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./Source.js" */
+/** @import { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js" */
+/** @import { OnChunk, OnName, OnSource, Options, ScopeBindings } from "./helpers/streamChunks.js" */
 declare class OriginalSource extends Source {
 	/**
 	 * @param {string | Uint8Array} value value
@@ -53,37 +44,14 @@ declare class OriginalSource extends Source {
 		onChunk: OnChunk,
 		onSource: OnSource,
 		_onName: OnName,
-	): GeneratedSourceInfo;
+	): getGeneratedSourceInfo.GeneratedSourceInfo;
 	bytes: () => Buffer;
 	bytesList: () => Buffer[];
 }
-declare namespace OriginalSource {
-	export {
-		ClearCacheOptions,
-		HashLike,
-		MapOptions,
-		RawSourceMap,
-		SourceAndMap,
-		SourceValue,
-		GeneratedSourceInfo,
-		OnChunk,
-		OnName,
-		OnSource,
-		Options,
-		ScopeBindings,
-	};
-}
 import Source = require("./Source");
-type ClearCacheOptions = import("./Source").ClearCacheOptions;
-type HashLike = import("./Source").HashLike;
-type MapOptions = import("./Source").MapOptions;
-type RawSourceMap = import("./Source").RawSourceMap;
-type SourceAndMap = import("./Source").SourceAndMap;
-type SourceValue = import("./Source").SourceValue;
-type GeneratedSourceInfo =
-	import("./helpers/getGeneratedSourceInfo").GeneratedSourceInfo;
-type OnChunk = import("./helpers/streamChunks").OnChunk;
-type OnName = import("./helpers/streamChunks").OnName;
-type OnSource = import("./helpers/streamChunks").OnSource;
-type Options = import("./helpers/streamChunks").Options;
-type ScopeBindings = import("./helpers/streamChunks").ScopeBindings;
+import type { ScopeBindings } from "./helpers/streamChunks.js";
+import type { Options } from "./helpers/streamChunks.js";
+import type { OnChunk } from "./helpers/streamChunks.js";
+import type { OnSource } from "./helpers/streamChunks.js";
+import type { OnName } from "./helpers/streamChunks.js";
+import getGeneratedSourceInfo = require("./helpers/getGeneratedSourceInfo");

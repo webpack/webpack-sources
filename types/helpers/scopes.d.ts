@@ -1,5 +1,3 @@
-export type RawSourceMap = import("../Source").RawSourceMap;
-export type ScopeBindings = import("./streamChunks").ScopeBindings;
 /**
  * A generated or original position, both counted from zero.
  */
@@ -117,3 +115,5 @@ export function encodeScopes(
 	sourceCount: number,
 	names: string[],
 ): string;
+import type { RawSourceMap } from "../Source.js";
+import type { ScopeBindings } from "./streamChunks.js";

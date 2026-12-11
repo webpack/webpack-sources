@@ -14,7 +14,7 @@ import { createHash } from "crypto";
 import sources from "../../../lib/index.js";
 import { fixtureCode } from "../../fixtures.mjs";
 
-/** @typedef {import("../../../lib/CompatSource").SourceLike} SourceLike */
+/** @import { SourceLike } from "../../../lib/CompatSource.js" */
 
 const fixtureBuffer = Buffer.from(fixtureCode, "utf8");
 
