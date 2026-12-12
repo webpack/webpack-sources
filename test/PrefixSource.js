@@ -207,6 +207,14 @@ describe("prefixSource", () => {
 		assert.strictEqual(buffers[0], inner.buffer());
 	});
 
+	it("should prefix a source whose source() is bytes", () => {
+		const inner = new RawSource(Buffer.from("héllo\nwörld\n"));
+		const source = new PrefixSource("> ", inner);
+		assert.strictEqual(source.source(), "> héllo\n> wörld\n");
+		assert.strictEqual(source.size(), 18);
+		assert.strictEqual(source.buffer().toString("utf8"), "> héllo\n> wörld\n");
+	});
+
 	it("should produce just the prefix when underlying source is empty", () => {
 		const source = new PrefixSource("> ", new RawSource(""));
 		assert.strictEqual(source.buffer().toString("utf8"), "> ");
