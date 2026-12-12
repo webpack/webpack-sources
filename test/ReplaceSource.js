@@ -13,6 +13,21 @@ const { SourceMapSource } = require("../");
 const { withReadableMappings } = require("./helpers");
 
 describe("replaceSource", () => {
+	it("should apply replacements by character offset when source() is bytes", () => {
+		// "é" and "ö" take 2 bytes each: offsets are characters, not bytes
+		const text = "héllo wörld\n";
+		const expected = new ReplaceSource(new RawSource(text));
+		const source = new ReplaceSource(new RawSource(Buffer.from(text)));
+		for (const s of [expected, source]) {
+			s.replace(7, 7, "X");
+			s.insert(0, ">");
+		}
+		assert.strictEqual(source.source(), ">héllo wXrld\n");
+		assert.strictEqual(source.source(), expected.source());
+		assert.strictEqual(source.size(), expected.size());
+		assert.strictEqual(source.sourceAndMap().source, expected.source());
+	});
+	
 	it("should replace correctly", (t) => {
 		let line1;
 		let line2;
