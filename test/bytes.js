@@ -540,6 +540,22 @@ if (typeof TextEncoder !== "undefined") {
 		};
 
 		/**
+		 * A `ReplaceSource` over a child whose `source()` is bytes: replacements
+		 * are character offsets, whatever the child's `source()` returns.
+		 * @param {typeof import("../")} l library
+		 * @param {(str: string) => Uint8Array} enc encoder for byte input
+		 * @returns {import("../lib/Source")} source
+		 */
+		const buildReplaced = (l, enc) => {
+			const source = new l.ReplaceSource(
+				new l.RawSource(enc("t é u\n")),
+				"t.js",
+			);
+			source.replace(2, 2, "X");
+			return source;
+		};
+
+		/**
 		 * Builds the same sources with the given library.
 		 * @param {typeof import("../")} l library
 		 * @param {(str: string) => Uint8Array} enc encoder for byte input
@@ -564,6 +580,8 @@ if (typeof TextEncoder !== "undefined") {
 			new l.ConcatSource("n ", new l.RawSource(enc("ö\n"))),
 			new l.CachedSource(new l.OriginalSource("q é\nr\n", "q.js")),
 			new l.CachedSource(new l.ConcatSource("s ", new l.RawSource("ü\n"))),
+			new l.PrefixSource("> ", new l.RawSource(enc("v é\nw\n"))),
+			buildReplaced(l, enc),
 		];
 
 		it("produces the same output as with Buffer", () => {
