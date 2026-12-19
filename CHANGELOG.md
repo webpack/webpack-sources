@@ -1,5 +1,11 @@
 # webpack-sources
 
+## 3.8.1
+
+### Patch Changes
+
+- Fix `ReplaceSource` and `PrefixSource` when the wrapped source returns bytes. (by [@alexander-akait](https://github.com/alexander-akait) in [#339](https://github.com/webpack/webpack-sources/pull/339))
+
 ## 3.8.0
 
 ### Minor Changes
