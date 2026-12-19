@@ -7,6 +7,7 @@ const { PrefixSource } = require("../");
 const { OriginalSource } = require("../");
 const { ConcatSource } = require("../");
 const { RawSource } = require("../");
+const { Source } = require("../");
 const { ReplaceSource } = require("../");
 const { withReadableMappings } = require("./helpers");
 
@@ -205,6 +206,44 @@ describe("prefixSource", () => {
 		const buffers = source.buffers();
 		assert.strictEqual(buffers.length, 1);
 		assert.strictEqual(buffers[0], inner.buffer());
+	});
+
+	it("should prefix a source whose source() is bytes", () => {
+		const inner = new RawSource(Buffer.from("héllo\nwörld\n"));
+		const source = new PrefixSource("> ", inner);
+		assert.strictEqual(source.source(), "> héllo\n> wörld\n");
+		assert.strictEqual(source.size(), 18);
+		assert.strictEqual(source.buffer().toString("utf8"), "> héllo\n> wörld\n");
+	});
+
+	it("should prefix a source without streamChunks whose source() is bytes", () => {
+		class BytesSource extends Source {
+			source() {
+				return Buffer.from("héllo\nwörld\n");
+			}
+
+			map() {
+				return null;
+			}
+		}
+		const source = new PrefixSource("> ", new BytesSource());
+		assert.strictEqual(source.sourceAndMap().source, "> héllo\n> wörld\n");
+		assert.strictEqual(source.map(), null);
+	});
+
+	it("should keep bytes that are not valid UTF-8 with an empty prefix", () => {
+		const bytes = Buffer.from([0x61, 0xff, 0x0a]);
+		class BytesSource extends Source {
+			source() {
+				return bytes;
+			}
+
+			map() {
+				return null;
+			}
+		}
+		const source = new PrefixSource("", new BytesSource());
+		assert.strictEqual(source.sourceAndMap().source, bytes);
 	});
 
 	it("should produce just the prefix when underlying source is empty", () => {

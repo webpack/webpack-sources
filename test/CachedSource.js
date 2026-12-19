@@ -7,8 +7,11 @@ const { CachedSource } = require("../");
 const { ConcatSource } = require("../");
 const { OriginalSource } = require("../");
 const { RawSource } = require("../");
+const { ReplaceSource } = require("../");
 const { Source } = require("../");
 const streamChunks = require("../lib/helpers/streamChunks");
+
+/** @import { RawSourceMap } from "../lib/Source.js" */
 const {
 	disableDualStringBufferCaching,
 	enableDualStringBufferCaching,
@@ -90,6 +93,63 @@ for (const enableMemoryOptimizations of [false, true]) {
 				enableDualStringBufferCaching();
 				exitStringInterningRange();
 			}
+		});
+
+		it("should keep bytes that are not valid UTF-8 after a parent requests a map", () => {
+			const bytes = Buffer.from([0x61, 0xff, 0x0a]);
+			class BytesSource extends Source {
+				source() {
+					return bytes;
+				}
+
+				map() {
+					return null;
+				}
+			}
+			const source = new CachedSource(new BytesSource());
+			new ConcatSource(source, "x").map();
+			assert.deepStrictEqual(source.buffer(), bytes);
+			assert.deepStrictEqual(source.source(), bytes);
+		});
+
+		it("should map a cached bytes child the same way on every read", () => {
+			class BytesSource extends Source {
+				source() {
+					return Buffer.from("\u00E9");
+				}
+
+				map() {
+					return null;
+				}
+			}
+			const source = new ConcatSource(
+				new CachedSource(new BytesSource()),
+				new OriginalSource("x", "x.js"),
+			);
+			const first = /** @type {RawSourceMap} */ (source.map()).mappings;
+			assert.strictEqual(first, "CAAA");
+			assert.strictEqual(
+				/** @type {RawSourceMap} */ (source.map()).mappings,
+				first,
+			);
+		});
+
+		it("should keep bytes that are not valid UTF-8 when a ReplaceSource streams it", () => {
+			const bytes = Buffer.from([0x61, 0xff, 0x0a]);
+			class BytesSource extends Source {
+				source() {
+					return bytes;
+				}
+
+				map() {
+					return null;
+				}
+			}
+			const source = new CachedSource(new BytesSource());
+			const replaced = new ReplaceSource(source);
+			replaced.insert(0, "y");
+			replaced.sourceAndMap();
+			assert.deepStrictEqual(source.source(), bytes);
 		});
 
 		it("should return the correct size for binary files", () => {
