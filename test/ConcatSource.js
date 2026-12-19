@@ -6,9 +6,27 @@ const { ConcatSource } = require("../");
 const { RawSource } = require("../");
 const { OriginalSource } = require("../");
 const { SourceMapSource } = require("../");
+const { Source } = require("../");
 const { withReadableMappings } = require("./helpers");
 
 describe("concatSource", () => {
+	it("should decode a child without streamChunks whose source() is bytes", () => {
+		class BytesSource extends Source {
+			/**
+			 * @returns {Buffer} a plain Uint8Array, as where Buffer does not exist
+			 */
+			source() {
+				return /** @type {Buffer} */ (new Uint8Array([195, 169]));
+			}
+
+			map() {
+				return null;
+			}
+		}
+		const source = new ConcatSource(new BytesSource(), "x");
+		assert.strictEqual(source.sourceAndMap().source, "\u00E9x");
+	});
+
 	it("should concat two sources", () => {
 		const source = new ConcatSource(
 			new RawSource("Hello World\n"),
