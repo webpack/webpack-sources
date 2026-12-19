@@ -231,6 +231,21 @@ describe("prefixSource", () => {
 		assert.strictEqual(source.map(), null);
 	});
 
+	it("should keep bytes that are not valid UTF-8 with an empty prefix", () => {
+		const bytes = Buffer.from([0x61, 0xff, 0x0a]);
+		class BytesSource extends Source {
+			source() {
+				return bytes;
+			}
+
+			map() {
+				return null;
+			}
+		}
+		const source = new PrefixSource("", new BytesSource());
+		assert.strictEqual(source.sourceAndMap().source, bytes);
+	});
+
 	it("should produce just the prefix when underlying source is empty", () => {
 		const source = new PrefixSource("> ", new RawSource(""));
 		assert.strictEqual(source.buffer().toString("utf8"), "> ");

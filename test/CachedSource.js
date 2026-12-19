@@ -92,6 +92,23 @@ for (const enableMemoryOptimizations of [false, true]) {
 			}
 		});
 
+		it("should keep bytes that are not valid UTF-8 after a parent requests a map", () => {
+			const bytes = Buffer.from([0x61, 0xff, 0x0a]);
+			class BytesSource extends Source {
+				source() {
+					return bytes;
+				}
+
+				map() {
+					return null;
+				}
+			}
+			const source = new CachedSource(new BytesSource());
+			new ConcatSource(source, "x").map();
+			assert.deepStrictEqual(source.buffer(), bytes);
+			assert.deepStrictEqual(source.source(), bytes);
+		});
+
 		it("should return the correct size for binary files", () => {
 			const source = new OriginalSource(
 				Buffer.from(Array.from({ length: 256 })),
