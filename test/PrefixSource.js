@@ -7,6 +7,7 @@ const { PrefixSource } = require("../");
 const { OriginalSource } = require("../");
 const { ConcatSource } = require("../");
 const { RawSource } = require("../");
+const { Source } = require("../");
 const { ReplaceSource } = require("../");
 const { withReadableMappings } = require("./helpers");
 
@@ -213,6 +214,21 @@ describe("prefixSource", () => {
 		assert.strictEqual(source.source(), "> héllo\n> wörld\n");
 		assert.strictEqual(source.size(), 18);
 		assert.strictEqual(source.buffer().toString("utf8"), "> héllo\n> wörld\n");
+	});
+
+	it("should prefix a source without streamChunks whose source() is bytes", () => {
+		class BytesSource extends Source {
+			source() {
+				return Buffer.from("héllo\nwörld\n");
+			}
+
+			map() {
+				return null;
+			}
+		}
+		const source = new PrefixSource("> ", new BytesSource());
+		assert.strictEqual(source.sourceAndMap().source, "> héllo\n> wörld\n");
+		assert.strictEqual(source.map(), null);
 	});
 
 	it("should produce just the prefix when underlying source is empty", () => {

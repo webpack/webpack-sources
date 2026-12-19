@@ -10,6 +10,7 @@ const { ReplaceSource } = require("../");
 const { OriginalSource } = require("../");
 const { RawSource } = require("../");
 const { SourceMapSource } = require("../");
+const { Source } = require("../");
 const { withReadableMappings } = require("./helpers");
 
 describe("replaceSource", () => {
@@ -26,6 +27,23 @@ describe("replaceSource", () => {
 		assert.strictEqual(source.source(), expected.source());
 		assert.strictEqual(source.size(), expected.size());
 		assert.strictEqual(source.sourceAndMap().source, expected.source());
+	});
+
+	it("should replace in a source without streamChunks whose source() is bytes", () => {
+		class BytesSource extends Source {
+			source() {
+				return Buffer.from("héllo wörld\nabc\n");
+			}
+
+			map() {
+				return null;
+			}
+		}
+		const source = new ReplaceSource(new BytesSource());
+		source.replace(7, 7, "X");
+		source.replace(12, 15, "Y");
+		assert.strictEqual(source.sourceAndMap().source, "héllo wXrld\nY");
+		assert.strictEqual(source.map(), null);
 	});
 
 	it("should replace correctly", (t) => {
