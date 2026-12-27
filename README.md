@@ -188,7 +188,7 @@ When original source matches generated source for a mapping it's assumed to be m
 
 ## `CachedSource`
 
-Decorates a `Source` and caches returned results of `map`, `source`, `buffer`, `size` and `sourceAndMap` in memory. `updateHash` is not cached.
+Decorates a `Source` and caches returned results of `map`, `source`, `buffer`, `size` and `sourceAndMap` in memory. `updateHash` caches the hash update data and replays it on subsequent calls.
 It tries to reused cached results from other methods to avoid calculations, i. e. when `source` is already cached, calling `size` will get the size from the cached source, calling `sourceAndMap` will only call `map` on the wrapped Source.
 
 <!-- eslint-skip -->
