@@ -126,7 +126,7 @@ two complementary entry points per case:
 
 - `index.bench.mjs` — tinybench tasks shaped for CodSpeed's memory
   instrument (`@codspeed/core` v5.2.0+, runner mode `"memory"`).
-  Discovered by `benchmark/run-memory.mjs`. Run via:
+  Discovered by `benchmark/run.mjs` in memory mode. Run via:
 
   ```sh
   npm run benchmark:memory

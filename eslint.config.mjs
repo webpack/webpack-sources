@@ -22,7 +22,7 @@ export default defineConfig([
 		},
 	},
 	{
-		// Benchmarks run only on a modern LTS Node (see .github/workflows/codspeed.yml)
+		// Benchmarks run only on a modern LTS Node (see .github/workflows/benchmarks.yml)
 		// so we disable the engine-version-aware rules and other style checks
 		// that don't make sense for benchmark entry points.
 		files: ["benchmark/**/*.{js,mjs}"],
