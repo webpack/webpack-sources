@@ -136,8 +136,13 @@ Represents source code without SourceMap.
 <!-- eslint-skip -->
 
 ```typescript
-new RawSource(sourceCode: String | Buffer | Uint8Array)
+new RawSource(
+	sourceCode: String | Buffer | Uint8Array,
+	convertToString?: Boolean
+)
 ```
+
+If `sourceCode` is a `Buffer` or `Uint8Array`, set `convertToString` to `true` to make `source()` return a UTF-8 decoded string. The default is `false`.
 
 ## `OriginalSource`
 
