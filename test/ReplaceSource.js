@@ -647,6 +647,48 @@ export default function StaticPage(_ref) {
 		]);
 	});
 
+	it("should map the joined line correctly when a line break is removed", () => {
+		const source = new ReplaceSource(new OriginalSource("a;\nb;\nc;", "x.js"));
+		source.replace(2, 2, "");
+		source.replace(5, 5, "");
+		assert.strictEqual(source.source(), "a;b;c;");
+		const { map } = source.sourceAndMap();
+		assert.deepStrictEqual(map, source.map());
+		assert.strictEqual(
+			withReadableMappings(map)._mappings,
+			"1:0 -> [x.js] 1:0, :2 -> [x.js] 2:0, :4 -> [x.js] 3:0",
+		);
+	});
+
+	it("should map the joined line correctly when a range with line breaks is removed", () => {
+		const code =
+			'first(); import {\n\ta,\n\tb\n} from "./ab"; second();\nthird();';
+		const start = code.indexOf("import");
+		const end = code.indexOf(" second");
+		const source = new ReplaceSource(new OriginalSource(code, "x.js"));
+		source.replace(start, end - 1, "");
+		assert.strictEqual(source.source(), "first();  second();\nthird();");
+		const { map } = source.sourceAndMap();
+		assert.deepStrictEqual(map, source.map());
+		assert.strictEqual(
+			withReadableMappings(map)._mappings,
+			"1:0 -> [x.js] 1:0, :9 -> [x.js] 4:14, :10 -> [x.js] 4:15\n2:0 -> [x.js] 5:0",
+		);
+	});
+
+	it("should map the joined line correctly when a line and the next indentation are removed", () => {
+		const code = ".a {\n  composes: b;\n  color: red;\n}";
+		const source = new ReplaceSource(new OriginalSource(code, "a.css"));
+		source.replace(code.indexOf("composes"), code.indexOf("color") - 1, "");
+		assert.strictEqual(source.source(), ".a {\n  color: red;\n}");
+		const { map } = source.sourceAndMap();
+		assert.deepStrictEqual(map, source.map());
+		assert.strictEqual(
+			withReadableMappings(map)._mappings,
+			"1:0 -> [a.css] 1:0\n2:0 -> [a.css] 2:0, :2 -> [a.css] 3:2\n3:0 -> [a.css] 4:0",
+		);
+	});
+
 	it("streamChunks() tracks generated columns across multiple replacements on one line", () => {
 		const inner = new OriginalSource("aaaaa", "x.js");
 		const src = new ReplaceSource(inner);
