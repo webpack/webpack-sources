@@ -159,6 +159,19 @@ describe("prefixSource", () => {
 		assert.strictEqual(source.source(), "**line1\n**line2");
 	});
 
+	it("should treat replacement patterns in the prefix as literal text", () => {
+		const inner = new OriginalSource("a\nb\n", "file.js");
+		for (const prefix of ["$&", "$$", "$'", "$`"]) {
+			const source = new PrefixSource(prefix, inner);
+			const expected = `${prefix}a\n${prefix}b\n`;
+			assert.strictEqual(source.source(), expected);
+			const { source: code, map } = source.sourceAndMap();
+			assert.strictEqual(code, expected);
+			assert.ok(map);
+			assert.strictEqual(map.mappings, "EAAA;EACA");
+		}
+	});
+
 	it("should accept a Buffer as source", () => {
 		const source = new PrefixSource("**", Buffer.from("line1\nline2"));
 		assert.strictEqual(source.source(), "**line1\n**line2");
