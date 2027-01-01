@@ -43,4 +43,6 @@ declare class SizeOnlySource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
+	bytes: SizeOnlySource["buffer"];
+	bytesList: SizeOnlySource["buffers"];
 }

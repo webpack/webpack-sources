@@ -94,4 +94,6 @@ declare class RawSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
+	bytes: RawSource["buffer"];
+	bytesList: RawSource["buffers"];
 }

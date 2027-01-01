@@ -213,6 +213,8 @@ declare class CachedSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
+	bytes: CachedSource["buffer"];
+	bytesList: CachedSource["buffers"];
 }
 declare namespace CachedSource {
 	export { BufferedMap, ScopesReplay, BufferEntry, BufferedMaps, CachedData };

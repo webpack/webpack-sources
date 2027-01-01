@@ -81,4 +81,6 @@ declare class PrefixSource extends Source {
 		options?: ClearCacheOptions | undefined,
 		visited?: WeakSet<Source> | undefined,
 	): void;
+	bytes: PrefixSource["buffer"];
+	bytesList: PrefixSource["buffers"];
 }

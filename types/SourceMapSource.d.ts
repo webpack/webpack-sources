@@ -158,4 +158,6 @@ declare class SourceMapSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
+	bytes: SourceMapSource["buffer"];
+	bytesList: SourceMapSource["buffers"];
 }

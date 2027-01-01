@@ -107,6 +107,8 @@ declare class ConcatSource extends Source {
 	 */
 	updateHash(hash: HashLike): void;
 	_optimize(): void;
+	bytes: ConcatSource["buffer"];
+	bytesList: ConcatSource["buffers"];
 }
 declare namespace ConcatSource {
 	export { Child };

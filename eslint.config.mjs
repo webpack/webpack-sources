@@ -56,4 +56,8 @@ export default defineConfig([
 			"jsdoc/tag-lines": "off",
 		},
 	},
+	{
+		// TypeScript syntax, which only `tsc` checks, as for `types.d.ts`
+		ignores: ["test/types.ts"],
+	},
 ]);

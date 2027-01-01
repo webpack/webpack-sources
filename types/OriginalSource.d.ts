@@ -107,4 +107,6 @@ declare class OriginalSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
+	bytes: OriginalSource["buffer"];
+	bytesList: OriginalSource["buffers"];
 }

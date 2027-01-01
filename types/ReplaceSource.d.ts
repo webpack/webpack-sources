@@ -136,6 +136,8 @@ declare class ReplaceSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
+	bytes: ReplaceSource["buffer"];
+	bytesList: ReplaceSource["buffers"];
 }
 declare namespace ReplaceSource {
 	export { Replacement };
