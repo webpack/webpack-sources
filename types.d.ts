@@ -37,7 +37,7 @@ declare namespace exports {
 	export namespace util {
 		export import scopes = Scopes;
 		export import sourceMap = SourceMap;
-		export const stringBufferUtils: typeof StringBufferUtils;
+		export import stringBufferUtils = StringBufferUtils;
 	}
 	export type OnChunk = StreamChunks.OnChunk;
 	export type OnName = StreamChunks.OnName;

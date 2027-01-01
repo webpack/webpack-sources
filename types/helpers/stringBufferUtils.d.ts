@@ -1,12 +1,9 @@
-declare const _exports: {
-	disableDualStringBufferCaching: typeof disableDualStringBufferCaching;
-	enableDualStringBufferCaching: typeof enableDualStringBufferCaching;
-	enterStringInterningRange: typeof enterStringInterningRange;
-	exitStringInterningRange: typeof exitStringInterningRange;
-	internString: typeof internString;
-	isDualStringBufferCachingEnabled: typeof isDualStringBufferCachingEnabled;
-};
-export = _exports;
+export { disableDualStringBufferCaching };
+export { enableDualStringBufferCaching };
+export { enterStringInterningRange };
+export { exitStringInterningRange };
+export { internString };
+export { isDualStringBufferCachingEnabled };
 /**
  * @returns {boolean} Whether the optimization to cache copies of both the
  * string and buffer version of source content is enabled. This is enabled by
