@@ -1,7 +1,5 @@
-/**
- * Where a generated position came from: `line` counts from one, `column`
- * from zero, as in a stack trace.
- */
+export { originalPositionFor };
+import type { RawSourceMap } from "../Source.js";
 export type OriginalPosition = {
 	/**
 	 * source, joined with the map's `sourceRoot`
@@ -39,9 +37,8 @@ export type OriginalPosition = {
  * @param {number} column generated column, counting from zero
  * @returns {OriginalPosition | null} original position, or `null` when nothing maps there
  */
-export function originalPositionFor(
+declare const originalPositionFor: (
 	sourceMap: RawSourceMap | string | Uint8Array,
 	line: number,
 	column: number,
-): OriginalPosition | null;
-import type { RawSourceMap } from "../Source.js";
+) => OriginalPosition | null;

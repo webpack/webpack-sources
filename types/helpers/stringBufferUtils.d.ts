@@ -1,10 +1,19 @@
+declare const _exports: {
+	disableDualStringBufferCaching: typeof disableDualStringBufferCaching;
+	enableDualStringBufferCaching: typeof enableDualStringBufferCaching;
+	enterStringInterningRange: typeof enterStringInterningRange;
+	exitStringInterningRange: typeof exitStringInterningRange;
+	internString: typeof internString;
+	isDualStringBufferCachingEnabled: typeof isDualStringBufferCachingEnabled;
+};
+export = _exports;
 /**
- * Disables the optimization to save both string and buffer in memory. This
- * may increase performance but should reduce memory usage in the Webpack
- * compiler.
- * @returns {void}
+ * @returns {boolean} Whether the optimization to cache copies of both the
+ * string and buffer version of source content is enabled. This is enabled by
+ * default to improve performance but can consume more memory since values are
+ * stored twice.
  */
-export function disableDualStringBufferCaching(): void;
+declare function isDualStringBufferCachingEnabled(): boolean;
 /**
  * Enables an optimization to save both string and buffer in memory to avoid
  * repeat conversions between the two formats when they are requested. This
@@ -12,7 +21,14 @@ export function disableDualStringBufferCaching(): void;
  * additional memory since values are stored twice.
  * @returns {void}
  */
-export function enableDualStringBufferCaching(): void;
+declare function enableDualStringBufferCaching(): void;
+/**
+ * Disables the optimization to save both string and buffer in memory. This
+ * may increase performance but should reduce memory usage in the Webpack
+ * compiler.
+ * @returns {void}
+ */
+declare function disableDualStringBufferCaching(): void;
 /**
  * Starts a memory optimization to avoid repeat copies of the same string in
  * memory by caching a single reference to the string. This can reduce memory
@@ -27,7 +43,7 @@ export function enableDualStringBufferCaching(): void;
  * interning ranges.
  * @returns {void}
  */
-export function enterStringInterningRange(): void;
+declare function enterStringInterningRange(): void;
 /**
  * Stops the current string interning range. Once all string interning ranges
  * have been exited, this method will free all the memory used by the interned
@@ -35,7 +51,7 @@ export function enterStringInterningRange(): void;
  * {@link enterStringInterningRange} was called.
  * @returns {void}
  */
-export function exitStringInterningRange(): void;
+declare function exitStringInterningRange(): void;
 /**
  * Saves the string in a map to ensure that only one copy of the string exists
  * in memory at a given time. This is controlled by {@link enableStringInterning}
@@ -45,11 +61,4 @@ export function exitStringInterningRange(): void;
  * @param {string} str A string to be interned.
  * @returns {string} The original string or a reference to an existing string of the same value if it has already been interned.
  */
-export function internString(str: string): string;
-/**
- * @returns {boolean} Whether the optimization to cache copies of both the
- * string and buffer version of source content is enabled. This is enabled by
- * default to improve performance but can consume more memory since values are
- * stored twice.
- */
-export function isDualStringBufferCachingEnabled(): boolean;
+declare function internString(str: string): string;

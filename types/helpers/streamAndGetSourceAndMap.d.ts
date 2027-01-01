@@ -1,4 +1,13 @@
 export = streamAndGetSourceAndMap;
+import type { RawSourceMap } from "../Source.js";
+import type { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js";
+import type {
+	OnChunk,
+	OnName,
+	OnSource,
+	Options,
+	SourceMaybeWithStreamChunksFunction,
+} from "./streamChunks.js";
 /**
  * @param {SourceMaybeWithStreamChunksFunction} inputSource input source
  * @param {Options} options options
@@ -7,17 +16,14 @@ export = streamAndGetSourceAndMap;
  * @param {OnName} onName on name
  * @returns {{ result: GeneratedSourceInfo, source: string, map: RawSourceMap | null }} result
  */
-declare function streamAndGetSourceAndMap(
-	inputSource: streamChunks.SourceMaybeWithStreamChunksFunction,
-	options: streamChunks.Options,
-	onChunk: streamChunks.OnChunk,
-	onSource: streamChunks.OnSource,
-	onName: streamChunks.OnName,
-): {
+declare const streamAndGetSourceAndMap: (
+	inputSource: SourceMaybeWithStreamChunksFunction,
+	options: Options,
+	onChunk: OnChunk,
+	onSource: OnSource,
+	onName: OnName,
+) => {
 	result: GeneratedSourceInfo;
 	source: string;
 	map: RawSourceMap | null;
 };
-import streamChunks = require("./streamChunks");
-import type { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js";
-import type { RawSourceMap } from "../Source.js";

@@ -1,96 +1,21 @@
 export = CachedSource;
-/**
- * @typedef {object} CachedData
- * @property {boolean=} source source
- * @property {Buffer} buffer buffer
- * @property {number=} size size
- * @property {BufferedMaps} maps maps
- * @property {(string | Buffer)[]=} hash hash
- */
-declare class CachedSource extends Source {
-	/**
-	 * @param {Source | (() => Source)} source source
-	 * @param {CachedData=} cachedData cached data
-	 */
-	constructor(
-		source: Source | (() => Source),
-		cachedData?: CachedData | undefined,
-	);
-	/**
-	 * @type {Source | (() => Source)}
-	 */
-	_source: Source | (() => Source);
-	/**
-	 * @type {undefined | string}
-	 */
-	_cachedSource: undefined | string;
-	/**
-	 * @type {boolean | undefined}
-	 */
-	_cachedSourceType: boolean | undefined;
-	/**
-	 * @type {Buffer | undefined}
-	 */
-	_cachedBuffer: Buffer | undefined;
-	/**
-	 * @type {number | undefined}
-	 */
-	_cachedSize: number | undefined;
-	/**
-	 * @type {BufferedMaps | undefined}
-	 */
-	_cachedMaps: BufferedMaps | undefined;
-	/**
-	 * @type {(string | Buffer)[] | undefined}
-	 */
-	_cachedHashUpdate: (string | Buffer)[] | undefined;
-	/**
-	 * The map cache, created on first use: a source nobody asks a map of holds
-	 * none, since V8 allocates a Map's hash table whether or not it is filled.
-	 * @returns {BufferedMaps} map cache
-	 */
-	_getOrCreateCachedMaps(): BufferedMaps;
-	/**
-	 * @returns {CachedData} cached data
-	 */
-	getCachedData(): CachedData;
-	originalLazy(): Source | (() => Source);
-	original(): Source;
-	/**
-	 * @param {BufferEntry} cacheEntry cache entry
-	 * @returns {null | RawSourceMap} raw source map
-	 */
-	_getMapFromCacheEntry(cacheEntry: BufferEntry): null | Source.RawSourceMap;
-	/**
-	 * @returns {undefined | string} cached source
-	 */
-	_getCachedSource(): undefined | string;
-	_cachedBuffers: Buffer<ArrayBufferLike>[] | undefined;
-	/**
-	 * @param {Options} options options
-	 * @param {OnChunk} onChunk called for each chunk of code
-	 * @param {OnSource} onSource called for each source
-	 * @param {OnName} onName called for each name
-	 * @returns {GeneratedSourceInfo} generated source info
-	 */
-	streamChunks(
-		options: Options,
-		onChunk: OnChunk,
-		onSource: OnSource,
-		onName: OnName,
-	): GeneratedSourceInfo;
-	bytes: () => Buffer;
-	bytesList: () => Buffer[];
-}
-declare namespace CachedSource {
-	export { BufferedMap, ScopesReplay, BufferEntry, BufferedMaps, CachedData };
-}
 import Source = require("./Source");
-import type { Options } from "./helpers/streamChunks.js";
-import type { OnChunk } from "./helpers/streamChunks.js";
-import type { OnSource } from "./helpers/streamChunks.js";
-import type { OnName } from "./helpers/streamChunks.js";
+import type {
+	ClearCacheOptions,
+	HashLike,
+	MapOptions,
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./Source.js";
 import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
+import type {
+	OnChunk,
+	OnName,
+	OnSource,
+	Options,
+	ScopeBindings,
+} from "./helpers/streamChunks.js";
 type BufferedMap = {
 	/**
 	 * version
@@ -121,13 +46,6 @@ type BufferedMap = {
 	 */
 	file: string;
 };
-/**
- * What replaying an entry streamed for a `scopes` request needs besides its
- * map. The map only keeps the encoded `scopes` field, so `bindings` holds, by
- * source index, the bindings each source reported. The field also appended
- * names to the map, and `names` counts the ones the stream itself reported,
- * so a replay reports the same names a fresh stream would.
- */
 type ScopesReplay = {
 	/**
 	 * bindings by source index
@@ -139,7 +57,7 @@ type ScopesReplay = {
 	names: number;
 };
 type BufferEntry = {
-	map?: null | Source.RawSourceMap;
+	map?: null | RawSourceMap;
 	bufferedMap?: null | BufferedMap;
 	scopes?: ScopesReplay;
 };
@@ -166,4 +84,136 @@ type CachedData = {
 	 */
 	hash?: (string | Buffer)[] | undefined;
 };
-import type { ScopeBindings } from "./helpers/streamChunks.js";
+/**
+ * @typedef {object} CachedData
+ * @property {boolean=} source source
+ * @property {Buffer} buffer buffer
+ * @property {number=} size size
+ * @property {BufferedMaps} maps maps
+ * @property {(string | Buffer)[]=} hash hash
+ */
+declare class CachedSource extends Source {
+	/**
+	 * @type {Source | (() => Source)}
+	 */
+	_source: Source | (() => Source);
+	/**
+	 * @type {undefined | string}
+	 */
+	_cachedSource: undefined | string;
+	/**
+	 * @type {boolean | undefined}
+	 */
+	_cachedSourceType: boolean | undefined;
+	/**
+	 * @type {Buffer | undefined}
+	 */
+	_cachedBuffer: Buffer | undefined;
+	/**
+	 * @type {number | undefined}
+	 */
+	_cachedSize: number | undefined;
+	/**
+	 * @type {BufferedMaps | undefined}
+	 */
+	_cachedMaps: BufferedMaps | undefined;
+	/**
+	 * @type {(string | Buffer)[] | undefined}
+	 */
+	_cachedHashUpdate: (string | Buffer)[] | undefined;
+	_cachedBuffers: Buffer<ArrayBufferLike>[] | undefined;
+	/**
+	 * @param {Source | (() => Source)} source source
+	 * @param {CachedData=} cachedData cached data
+	 */
+	constructor(
+		source: Source | (() => Source),
+		cachedData?: CachedData | undefined,
+	);
+	/**
+	 * The map cache, created on first use: a source nobody asks a map of holds
+	 * none, since V8 allocates a Map's hash table whether or not it is filled.
+	 * @returns {BufferedMaps} map cache
+	 */
+	_getOrCreateCachedMaps(): BufferedMaps;
+	/**
+	 * @returns {CachedData} cached data
+	 */
+	getCachedData(): CachedData;
+	originalLazy(): Source | (() => Source);
+	original(): Source;
+	/**
+	 * @returns {SourceValue} source
+	 */
+	source(): SourceValue;
+	/**
+	 * @param {BufferEntry} cacheEntry cache entry
+	 * @returns {null | RawSourceMap} raw source map
+	 */
+	_getMapFromCacheEntry(cacheEntry: BufferEntry): null | RawSourceMap;
+	/**
+	 * @returns {undefined | string} cached source
+	 */
+	_getCachedSource(): undefined | string;
+	/**
+	 * @returns {Buffer} buffer
+	 */
+	buffer(): Buffer;
+	/**
+	 * @returns {Buffer[]} buffers
+	 */
+	buffers(): Buffer[];
+	/**
+	 * @returns {number} size
+	 */
+	size(): number;
+	/**
+	 * @param {MapOptions=} options map options
+	 * @returns {SourceAndMap} source and map
+	 */
+	sourceAndMap(options?: MapOptions | undefined): SourceAndMap;
+	/**
+	 * @param {Options} options options
+	 * @param {OnChunk} onChunk called for each chunk of code
+	 * @param {OnSource} onSource called for each source
+	 * @param {OnName} onName called for each name
+	 * @returns {GeneratedSourceInfo} generated source info
+	 */
+	streamChunks(
+		options: Options,
+		onChunk: OnChunk,
+		onSource: OnSource,
+		onName: OnName,
+	): GeneratedSourceInfo;
+	/**
+	 * @param {MapOptions=} options map options
+	 * @returns {RawSourceMap | null} map
+	 */
+	map(options?: MapOptions | undefined): RawSourceMap | null;
+	/**
+	 * Release cached data held by this source. clearCache is a memory
+	 * hint: it never affects correctness or output, only how expensive
+	 * the next read is. Subclasses override; the base is a no-op so
+	 * every Source supports the call. Composite sources always recurse
+	 * into wrapped sources. When the same child is reachable via several
+	 * parents (e.g. modules shared across webpack chunks), pass a shared
+	 * `visited` WeakSet so each subtree is walked at most once.
+	 * Not safe to call concurrently with source/map/sourceAndMap/
+	 * streamChunks/updateHash on the same instance.
+	 * @param {ClearCacheOptions=} options selectors
+	 * @param {WeakSet<Source>=} visited de-duplication set shared across calls
+	 * @returns {void}
+	 */
+	clearCache(
+		options?: ClearCacheOptions | undefined,
+		visited?: WeakSet<Source> | undefined,
+	): void;
+	/**
+	 * @param {HashLike} hash hash
+	 * @returns {void}
+	 */
+	updateHash(hash: HashLike): void;
+}
+declare namespace CachedSource {
+	export { BufferedMap, ScopesReplay, BufferEntry, BufferedMaps, CachedData };
+}

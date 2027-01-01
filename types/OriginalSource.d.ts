@@ -1,19 +1,25 @@
 export = OriginalSource;
+import Source = require("./Source");
+import type {
+	ClearCacheOptions,
+	HashLike,
+	MapOptions,
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./Source.js";
+import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
+import type {
+	OnChunk,
+	OnName,
+	OnSource,
+	Options,
+	ScopeBindings,
+} from "./helpers/streamChunks.js";
 /** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./Source.js" */
 /** @import { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js" */
 /** @import { OnChunk, OnName, OnSource, Options, ScopeBindings } from "./helpers/streamChunks.js" */
 declare class OriginalSource extends Source {
-	/**
-	 * @param {string | Uint8Array} value value
-	 * @param {string} name name
-	 * @param {ScopeBindings=} scopeBindings what each name this source declares
-	 * evaluates to in the generated code, for the map's `scopes` field
-	 */
-	constructor(
-		value: string | Uint8Array,
-		name: string,
-		scopeBindings?: ScopeBindings | undefined,
-	);
 	/**
 	 * @type {undefined | string}
 	 */
@@ -30,8 +36,41 @@ declare class OriginalSource extends Source {
 	 * @type {undefined | ScopeBindings}
 	 */
 	_scopeBindings: undefined | ScopeBindings;
-	getName(): string;
 	_cachedSize: number | undefined;
+	/**
+	 * @param {string | Uint8Array} value value
+	 * @param {string} name name
+	 * @param {ScopeBindings=} scopeBindings what each name this source declares
+	 * evaluates to in the generated code, for the map's `scopes` field
+	 */
+	constructor(
+		value: string | Uint8Array,
+		name: string,
+		scopeBindings?: ScopeBindings | undefined,
+	);
+	getName(): string;
+	/**
+	 * @returns {SourceValue} source
+	 */
+	source(): SourceValue;
+	/**
+	 * @returns {Buffer} buffer
+	 */
+	buffer(): Buffer;
+	/**
+	 * @returns {number} size
+	 */
+	size(): number;
+	/**
+	 * @param {MapOptions=} options map options
+	 * @returns {RawSourceMap | null} map
+	 */
+	map(options?: MapOptions | undefined): RawSourceMap | null;
+	/**
+	 * @param {MapOptions=} options map options
+	 * @returns {SourceAndMap} source and map
+	 */
+	sourceAndMap(options?: MapOptions | undefined): SourceAndMap;
 	/**
 	 * @param {Options} options options
 	 * @param {OnChunk} onChunk called for each chunk of code
@@ -44,14 +83,28 @@ declare class OriginalSource extends Source {
 		onChunk: OnChunk,
 		onSource: OnSource,
 		_onName: OnName,
-	): getGeneratedSourceInfo.GeneratedSourceInfo;
-	bytes: () => Buffer;
-	bytesList: () => Buffer[];
+	): GeneratedSourceInfo;
+	/**
+	 * Release cached data held by this source. clearCache is a memory
+	 * hint: it never affects correctness or output, only how expensive
+	 * the next read is. Subclasses override; the base is a no-op so
+	 * every Source supports the call. Composite sources always recurse
+	 * into wrapped sources. When the same child is reachable via several
+	 * parents (e.g. modules shared across webpack chunks), pass a shared
+	 * `visited` WeakSet so each subtree is walked at most once.
+	 * Not safe to call concurrently with source/map/sourceAndMap/
+	 * streamChunks/updateHash on the same instance.
+	 * @param {ClearCacheOptions=} options selectors
+	 * @param {WeakSet<Source>=} visited de-duplication set shared across calls
+	 * @returns {void}
+	 */
+	clearCache(
+		options?: ClearCacheOptions | undefined,
+		visited?: WeakSet<Source> | undefined,
+	): void;
+	/**
+	 * @param {HashLike} hash hash
+	 * @returns {void}
+	 */
+	updateHash(hash: HashLike): void;
 }
-import Source = require("./Source");
-import type { ScopeBindings } from "./helpers/streamChunks.js";
-import type { Options } from "./helpers/streamChunks.js";
-import type { OnChunk } from "./helpers/streamChunks.js";
-import type { OnSource } from "./helpers/streamChunks.js";
-import type { OnName } from "./helpers/streamChunks.js";
-import getGeneratedSourceInfo = require("./helpers/getGeneratedSourceInfo");

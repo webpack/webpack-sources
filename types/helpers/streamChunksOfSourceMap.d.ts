@@ -1,3 +1,14 @@
+export = _exports;
+/**
+ * @param {string} source source
+ * @param {RawSourceMap} sourceMap source map
+ * @param {OnChunk} onChunk on chunk
+ * @param {OnSource} onSource on source
+ * @param {OnName} onName on name
+ * @param {boolean} finalSource final source
+ * @param {boolean} columns columns
+ * @returns {GeneratedSourceInfo} generated source info
+ */
 declare function _exports(
 	source: string,
 	sourceMap: RawSourceMap,
@@ -6,10 +17,7 @@ declare function _exports(
 	onName: OnName,
 	finalSource: boolean,
 	columns: boolean,
-): getGeneratedSourceInfo.GeneratedSourceInfo;
-export = _exports;
+): GeneratedSourceInfo;
 import type { RawSourceMap } from "../Source.js";
-import type { OnChunk } from "./streamChunks.js";
-import type { OnSource } from "./streamChunks.js";
-import type { OnName } from "./streamChunks.js";
-import getGeneratedSourceInfo = require("./getGeneratedSourceInfo");
+import type { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js";
+import type { OnChunk, OnName, OnSource } from "./streamChunks.js";
