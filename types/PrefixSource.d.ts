@@ -1,10 +1,21 @@
 export = PrefixSource;
+import Source = require("./Source");
+import type {
+	ClearCacheOptions,
+	HashLike,
+	MapOptions,
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./Source.js";
+import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
+import type {
+	OnChunk,
+	OnName,
+	OnSource,
+	Options,
+} from "./helpers/streamChunks.js";
 declare class PrefixSource extends Source {
-	/**
-	 * @param {string} prefix prefix
-	 * @param {string | Uint8Array | Source} source source
-	 */
-	constructor(prefix: string, source: string | Uint8Array | Source);
 	/**
 	 * @type {string}
 	 */
@@ -13,8 +24,27 @@ declare class PrefixSource extends Source {
 	 * @type {Source}
 	 */
 	_source: Source;
+	/**
+	 * @param {string} prefix prefix
+	 * @param {string | Uint8Array | Source} source source
+	 */
+	constructor(prefix: string, source: string | Uint8Array | Source);
 	getPrefix(): string;
 	original(): Source;
+	/**
+	 * @returns {SourceValue} source
+	 */
+	source(): SourceValue;
+	/**
+	 * @param {MapOptions=} options map options
+	 * @returns {RawSourceMap | null} map
+	 */
+	map(options?: MapOptions | undefined): RawSourceMap | null;
+	/**
+	 * @param {MapOptions=} options map options
+	 * @returns {SourceAndMap} source and map
+	 */
+	sourceAndMap(options?: MapOptions | undefined): SourceAndMap;
 	/**
 	 * @param {Options} options options
 	 * @param {OnChunk} onChunk called for each chunk of code
@@ -23,14 +53,34 @@ declare class PrefixSource extends Source {
 	 * @returns {GeneratedSourceInfo} generated source info
 	 */
 	streamChunks(
-		options: streamChunks.Options,
-		onChunk: streamChunks.OnChunk,
-		onSource: streamChunks.OnSource,
-		onName: streamChunks.OnName,
+		options: Options,
+		onChunk: OnChunk,
+		onSource: OnSource,
+		onName: OnName,
 	): GeneratedSourceInfo;
-	bytes: () => Buffer;
-	bytesList: () => Buffer[];
+	/**
+	 * @param {HashLike} hash hash
+	 * @returns {void}
+	 */
+	updateHash(hash: HashLike): void;
+	/**
+	 * Release cached data held by this source. clearCache is a memory
+	 * hint: it never affects correctness or output, only how expensive
+	 * the next read is. Subclasses override; the base is a no-op so
+	 * every Source supports the call. Composite sources always recurse
+	 * into wrapped sources. When the same child is reachable via several
+	 * parents (e.g. modules shared across webpack chunks), pass a shared
+	 * `visited` WeakSet so each subtree is walked at most once.
+	 * Not safe to call concurrently with source/map/sourceAndMap/
+	 * streamChunks/updateHash on the same instance.
+	 * @param {ClearCacheOptions=} options selectors
+	 * @param {WeakSet<Source>=} visited de-duplication set shared across calls
+	 * @returns {void}
+	 */
+	clearCache(
+		options?: ClearCacheOptions | undefined,
+		visited?: WeakSet<Source> | undefined,
+	): void;
+	bytes: PrefixSource["buffer"];
+	bytesList: PrefixSource["buffers"];
 }
-import Source = require("./Source");
-import streamChunks = require("./helpers/streamChunks");
-import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";

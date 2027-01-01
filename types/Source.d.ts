@@ -1,4 +1,95 @@
 export = Source;
+type MapOptions = {
+	/**
+	 * need columns?
+	 */
+	columns?: boolean | undefined;
+	/**
+	 * is module
+	 */
+	module?: boolean | undefined;
+	/**
+	 * emit the `scopes` field from the bindings the sources declare
+	 */
+	scopes?: boolean | undefined;
+};
+type RawSourceMap = {
+	/**
+	 * version
+	 */
+	version: number;
+	/**
+	 * sources
+	 */
+	sources: string[];
+	/**
+	 * names
+	 */
+	names: string[];
+	/**
+	 * source root
+	 */
+	sourceRoot?: string | undefined;
+	/**
+	 * sources content
+	 */
+	sourcesContent?: string[] | undefined;
+	/**
+	 * mappings
+	 */
+	mappings: string;
+	/**
+	 * file
+	 */
+	file: string;
+	/**
+	 * debug id
+	 */
+	debugId?: string | undefined;
+	/**
+	 * ignore list
+	 */
+	ignoreList?: number[] | undefined;
+	/**
+	 * encoded `scopes` field of the "Scopes" proposal
+	 */
+	scopes?: string | undefined;
+};
+type SourceValue = string | Buffer;
+type SourceAndMap = {
+	/**
+	 * source
+	 */
+	source: SourceValue;
+	/**
+	 * map
+	 */
+	map: RawSourceMap | null;
+};
+type HashLike = {
+	/**
+	 * make hash update
+	 */
+	update: (data: string | Buffer, inputEncoding?: string) => HashLike;
+	/**
+	 * get hash digest
+	 */
+	digest: (encoding?: string) => string | Buffer;
+};
+type ClearCacheOptions = {
+	/**
+	 * drop cached source maps (default `true`)
+	 */
+	maps?: boolean | undefined;
+	/**
+	 * drop cached source/buffer copies (default `true`)
+	 */
+	source?: boolean | undefined;
+	/**
+	 * drop the parsed object form of cached source maps on `SourceMapSource` instances (default `false` — re-parsing JSON is significantly more expensive than `toString`). Only takes effect when a serialized form (buffer or string) is also retained, so the data remains recoverable.
+	 */
+	parsedMap?: boolean | undefined;
+};
 /**
  * @typedef {object} MapOptions
  * @property {boolean=} columns need columns?
@@ -119,94 +210,3 @@ declare namespace Source {
 		ClearCacheOptions,
 	};
 }
-type MapOptions = {
-	/**
-	 * need columns?
-	 */
-	columns?: boolean | undefined;
-	/**
-	 * is module
-	 */
-	module?: boolean | undefined;
-	/**
-	 * emit the `scopes` field from the bindings the sources declare
-	 */
-	scopes?: boolean | undefined;
-};
-type RawSourceMap = {
-	/**
-	 * version
-	 */
-	version: number;
-	/**
-	 * sources
-	 */
-	sources: string[];
-	/**
-	 * names
-	 */
-	names: string[];
-	/**
-	 * source root
-	 */
-	sourceRoot?: string | undefined;
-	/**
-	 * sources content
-	 */
-	sourcesContent?: string[] | undefined;
-	/**
-	 * mappings
-	 */
-	mappings: string;
-	/**
-	 * file
-	 */
-	file: string;
-	/**
-	 * debug id
-	 */
-	debugId?: string | undefined;
-	/**
-	 * ignore list
-	 */
-	ignoreList?: number[] | undefined;
-	/**
-	 * encoded `scopes` field of the "Scopes" proposal
-	 */
-	scopes?: string | undefined;
-};
-type SourceValue = string | Buffer;
-type SourceAndMap = {
-	/**
-	 * source
-	 */
-	source: SourceValue;
-	/**
-	 * map
-	 */
-	map: RawSourceMap | null;
-};
-type HashLike = {
-	/**
-	 * make hash update
-	 */
-	update: (data: string | Buffer, inputEncoding?: string) => HashLike;
-	/**
-	 * get hash digest
-	 */
-	digest: (encoding?: string) => string | Buffer;
-};
-type ClearCacheOptions = {
-	/**
-	 * drop cached source maps (default `true`)
-	 */
-	maps?: boolean | undefined;
-	/**
-	 * drop cached source/buffer copies (default `true`)
-	 */
-	source?: boolean | undefined;
-	/**
-	 * drop the parsed object form of cached source maps on `SourceMapSource` instances (default `false` — re-parsing JSON is significantly more expensive than `toString`). Only takes effect when a serialized form (buffer or string) is also retained, so the data remains recoverable.
-	 */
-	parsedMap?: boolean | undefined;
-};

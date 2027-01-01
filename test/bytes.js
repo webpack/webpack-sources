@@ -53,6 +53,7 @@ const loadAll = (exports) => {
 	return exports;
 };
 
+/* global jest */
 /** @type {{ isolateModules(fn: () => void): void } | undefined} */
 // @ts-expect-error `jest` is only defined when the tests run under Jest
 const jestApi = typeof jest !== "undefined" ? jest : undefined;

@@ -14,6 +14,15 @@ export default defineConfig([
 		},
 	},
 	{
+		// Tests use short names, and APIs that old Node.js versions lack behind
+		// feature checks.
+		files: ["test/**/*.js"],
+		rules: {
+			"id-length": "off",
+			"n/no-unsupported-features/node-builtins": "off",
+		},
+	},
+	{
 		// `@changesets/*` packages are ESM-only and expose just an `exports`
 		// map, which the `import-x` plugin's resolver can't follow.
 		files: [".changeset/**/*.mjs"],
@@ -24,8 +33,9 @@ export default defineConfig([
 	{
 		// Benchmarks run only on a modern LTS Node (see .github/workflows/benchmarks.yml)
 		// so we disable the engine-version-aware rules and other style checks
-		// that don't make sense for benchmark entry points.
-		files: ["benchmark/**/*.{js,mjs}"],
+		// that don't make sense for benchmark entry points. Same for the scripts
+		// used to build the package.
+		files: ["benchmark/**/*.{js,mjs}", "scripts/**/*.mjs"],
 		languageOptions: {
 			sourceType: "module",
 			ecmaVersion: "latest",
@@ -45,5 +55,9 @@ export default defineConfig([
 			"jsdoc/no-blank-blocks": "off",
 			"jsdoc/tag-lines": "off",
 		},
+	},
+	{
+		// TypeScript syntax, which only `tsc` checks, as for `types.d.ts`
+		ignores: ["test/types.ts"],
 	},
 ]);

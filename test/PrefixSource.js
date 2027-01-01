@@ -159,6 +159,62 @@ describe("prefixSource", () => {
 		assert.strictEqual(source.source(), "**line1\n**line2");
 	});
 
+	it("should count the prefix of an empty source in the mappings", () => {
+		for (const empty of [
+			new RawSource(""),
+			new OriginalSource("", "empty.js"),
+			new ConcatSource(),
+		]) {
+			const source = new ConcatSource(
+				new PrefixSource("\t", empty),
+				new OriginalSource("x;", "x.js"),
+			);
+			assert.strictEqual(source.source(), "\tx;");
+			const { source: code, map } = source.sourceAndMap();
+			assert.strictEqual(code, "\tx;");
+			assert.deepStrictEqual(map, source.map());
+			assert.ok(
+				withReadableMappings(map)._mappings.startsWith("1:1 -> [x.js]"),
+			);
+		}
+	});
+
+	it("streamChunks() should emit the prefix of an empty source once", () => {
+		const source = new PrefixSource("\t", new RawSource(""));
+		for (const finalSource of [false, true]) {
+			const chunks = [];
+			const result = source.streamChunks(
+				{ finalSource },
+				(chunk) => chunks.push(chunk),
+				() => {},
+				() => {},
+			);
+			assert.strictEqual(result.generatedLine, 1);
+			assert.strictEqual(result.generatedColumn, 1);
+			assert.strictEqual(result.source, finalSource ? "\t" : undefined);
+			assert.deepStrictEqual(chunks, finalSource ? [] : ["\t"]);
+		}
+	});
+
+	it("should keep `$` in the prefix as is", () => {
+		for (const prefix of ["$", "$$", "$&", "$`", "$'", "$1"]) {
+			const source = new PrefixSource(
+				prefix,
+				new OriginalSource("a\nb\n", "x.js"),
+			);
+			const expected = `${prefix}a\n${prefix}b\n`;
+			assert.strictEqual(source.source(), expected);
+			const { source: code, map } = source.sourceAndMap();
+			assert.strictEqual(code, expected);
+			assert.deepStrictEqual(map, source.map());
+			const { length } = prefix;
+			assert.strictEqual(
+				withReadableMappings(map)._mappings,
+				`1:${length} -> [x.js] 1:0\n2:${length} -> [x.js] 2:0`,
+			);
+		}
+	});
+
 	it("should accept a Buffer as source", () => {
 		const source = new PrefixSource("**", Buffer.from("line1\nline2"));
 		assert.strictEqual(source.source(), "**line1\n**line2");

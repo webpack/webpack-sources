@@ -1,16 +1,5 @@
 export = splitIntoPotentialTokens;
-/**
- * Array-returning variant. Kept as a standalone loop rather than wrapping
- * `eachPotentialToken` with a per-token callback: the callback indirection
- * measurably slows this hot scan (V8 can no longer inline the slice/push),
- * and the two only share the same small, well-tested classification table.
- * @param {string} str string
- * @returns {string[] | null} array of string separated by potential tokens
- */
-declare function splitIntoPotentialTokens(str: string): string[] | null;
-declare namespace splitIntoPotentialTokens {
-	export { eachPotentialToken, OnPotentialToken };
-}
+type OnPotentialToken = (start: number, end: number, newline: boolean) => void;
 /**
  * @callback OnPotentialToken
  * @param {number} start start offset (inclusive)
@@ -30,8 +19,14 @@ declare namespace splitIntoPotentialTokens {
  * @param {OnPotentialToken} onToken called for each token
  * @returns {void}
  */
-declare function eachPotentialToken(
+declare const eachPotentialToken: (
 	str: string,
 	onToken: OnPotentialToken,
-): void;
-type OnPotentialToken = (start: number, end: number, newline: boolean) => void;
+) => void;
+declare function splitIntoPotentialTokens(str: string): string[] | null;
+declare namespace splitIntoPotentialTokens {
+	export { eachPotentialToken };
+}
+declare namespace splitIntoPotentialTokens {
+	export { OnPotentialToken };
+}

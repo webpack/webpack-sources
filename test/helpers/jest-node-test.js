@@ -94,9 +94,6 @@ const it = (name, fn) => {
 module.exports = {
 	describe,
 	it,
-	test: it,
-	before: global.beforeAll,
-	after: global.afterAll,
 	beforeEach: global.beforeEach,
 	afterEach: global.afterEach,
 };

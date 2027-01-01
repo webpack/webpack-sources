@@ -1,12 +1,18 @@
+export = _exports;
+/**
+ * @param {string} source source
+ * @param {OnChunk} onChunk on chunk
+ * @param {OnSource} onSource on source
+ * @param {OnName} onName on name
+ * @param {boolean} finalSource is final source
+ * @returns {GeneratedSourceInfo} source info
+ */
 declare function _exports(
 	source: string,
 	onChunk: OnChunk,
 	onSource: OnSource,
 	onName: OnName,
 	finalSource: boolean,
-): getGeneratedSourceInfo.GeneratedSourceInfo;
-export = _exports;
-import type { OnChunk } from "./streamChunks.js";
-import type { OnSource } from "./streamChunks.js";
-import type { OnName } from "./streamChunks.js";
-import getGeneratedSourceInfo = require("./getGeneratedSourceInfo");
+): GeneratedSourceInfo;
+import type { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js";
+import type { OnChunk, OnName, OnSource } from "./streamChunks.js";

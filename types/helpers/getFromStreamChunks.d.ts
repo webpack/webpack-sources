@@ -1,15 +1,13 @@
-export function getMap(
+export declare var getMap: (
 	source: SourceLikeWithStreamChunks,
 	options?: Options | undefined,
-): RawSourceMap | null;
-export function getSourceAndMap(
+) => RawSourceMap | null;
+export declare var getSourceAndMap: (
 	inputSource: SourceLikeWithStreamChunks,
 	options?: Options | undefined,
-): SourceAndMap;
+) => SourceAndMap;
+import type { RawSourceMap, SourceAndMap } from "../Source.js";
+import type { Options, StreamChunksFunction } from "./streamChunks.js";
 export type SourceLikeWithStreamChunks = {
 	streamChunks: StreamChunksFunction;
 };
-import type { Options } from "./streamChunks.js";
-import type { RawSourceMap } from "../Source.js";
-import type { SourceAndMap } from "../Source.js";
-import type { StreamChunksFunction } from "./streamChunks.js";

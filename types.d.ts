@@ -6,6 +6,10 @@
  * the package's public shape: every class is available as both a value and a
  * type, next to the public helper types.
  *
+ * TypeScript emits `export =` next to `export type`, which versions before 7
+ * reject (TS2309), so `scripts/fix-types.mjs` moves these types into the
+ * namespace of the exported value.
+ *
  * TODO: remove this file in the next major release and point `types` in
  * `package.json` at the generated `types/index.d.ts`. That requires the
  * exports in `lib/index.js` to be typed so the classes are exported as types
