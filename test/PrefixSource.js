@@ -196,6 +196,25 @@ describe("prefixSource", () => {
 		}
 	});
 
+	it("should keep `$` in the prefix as is", () => {
+		for (const prefix of ["$", "$$", "$&", "$`", "$'", "$1"]) {
+			const source = new PrefixSource(
+				prefix,
+				new OriginalSource("a\nb\n", "x.js"),
+			);
+			const expected = `${prefix}a\n${prefix}b\n`;
+			assert.strictEqual(source.source(), expected);
+			const { source: code, map } = source.sourceAndMap();
+			assert.strictEqual(code, expected);
+			assert.deepStrictEqual(map, source.map());
+			const { length } = prefix;
+			assert.strictEqual(
+				withReadableMappings(map)._mappings,
+				`1:${length} -> [x.js] 1:0\n2:${length} -> [x.js] 2:0`,
+			);
+		}
+	});
+
 	it("should accept a Buffer as source", () => {
 		const source = new PrefixSource("**", Buffer.from("line1\nline2"));
 		assert.strictEqual(source.source(), "**line1\n**line2");
