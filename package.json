@@ -19,14 +19,14 @@
   "scripts": {
     "lint": "npm run lint:code && npm run lint:types && npm run lint:types-test",
     "lint:code": "eslint --cache .",
-    "lint:types": "tsc",
-    "lint:types-test": "tsc -p tsconfig.types.test.json",
+    "lint:types": "node ./node_modules/typescript/bin/tsc",
+    "lint:types-test": "node ./node_modules/typescript/bin/tsc -p tsconfig.types.test.json",
     "fmt": "npm run fmt:base -- --loglevel warn --write",
     "fmt:check": "npm run fmt:base -- --check",
     "fmt:base": "prettier --cache --ignore-unknown .",
     "fix": "npm run fix:code && npm run build:types",
     "fix:code": "npm run lint:code -- --fix",
-    "build:types": "del-cli types && tsc -p tsconfig.types.json && prettier --log-level warn --write types",
+    "build:types": "del-cli types && node ./node_modules/typescript6/bin/tsc -p tsconfig.types.json && prettier --log-level warn --write types",
     "pretest": "npm run lint",
     "test": "node --require ./test/helpers/validate-mappings.js --test --test-reporter=dot \"test/*.js\"",
     "test:coverage": "node --require ./test/helpers/validate-mappings.js --test --experimental-test-coverage --test-coverage-include=\"lib/**\" --test-reporter=dot --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"test/*.js\"",
@@ -39,19 +39,19 @@
     "release": "changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.1.0",
+    "@changesets/cli": "^3.2.0",
     "@changesets/get-github-info": "^1.0.1",
     "@codspeed/core": "^6.1.1",
     "del-cli": "^8.0.1",
-    "eslint": "^10.16.0",
-    "eslint-config-webpack": "^5.1.1",
-    "jest": "^30.5.2",
-    "prettier": "^3.10.2",
+    "eslint": "^10.17.0",
+    "eslint-config-webpack": "^5.5.0",
+    "prettier": "^3.10.3",
     "source-map": "^0.8.0",
     "sourcemap-validator": "^2.1.0",
-    "tinybench": "^6.2.5",
-    "typescript": "^6.0.2",
-    "webpack": "^5.113.0"
+    "tinybench": "^6.2.6",
+    "typescript": "^7.1.2",
+    "typescript6": "npm:typescript@^6.0.3",
+    "webpack": "^5.114.5"
   },
   "engines": {
     "node": ">=10.13.0"

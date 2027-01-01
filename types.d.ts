@@ -6,6 +6,12 @@
  * the package's public shape: every class is available as both a value and a
  * type, next to the public helper types.
  *
+ * `build:types` emits them with TypeScript 6: for files with
+ * `module.exports = ...` TypeScript 7 emits `export =` next to `export type`,
+ * which older TypeScript versions reject (TS2309). The code is checked with
+ * TypeScript 7. Both put a `tsc` in `node_modules/.bin`, so the scripts in
+ * `package.json` run each one by its path.
+ *
  * TODO: remove this file in the next major release and point `types` in
  * `package.json` at the generated `types/index.d.ts`. That requires the
  * exports in `lib/index.js` to be typed so the classes are exported as types

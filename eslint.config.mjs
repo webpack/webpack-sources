@@ -14,6 +14,15 @@ export default defineConfig([
 		},
 	},
 	{
+		// Tests use short names, and APIs that old Node.js versions lack behind
+		// feature checks.
+		files: ["test/**/*.js"],
+		rules: {
+			"id-length": "off",
+			"n/no-unsupported-features/node-builtins": "off",
+		},
+	},
+	{
 		// `@changesets/*` packages are ESM-only and expose just an `exports`
 		// map, which the `import-x` plugin's resolver can't follow.
 		files: [".changeset/**/*.mjs"],

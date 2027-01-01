@@ -123,6 +123,12 @@ jobs:
         run: npm ci
         if: matrix.node-version != '10.x' && matrix.node-version != '12.x' && matrix.node-version != '14.x' && matrix.node-version != '16.x'
 
+      # Jest is not a dev dependency, only these versions need it (older ones
+      # install jest@27 above).
+      - name: Install Jest
+        run: npm install --no-save jest@30
+        if: matrix.node-version == '18.x' || matrix.node-version == '20.x'
+
       # Node.js 22+ runs the tests with `node:test`; older versions, which
       # lack a usable `node:test` (e.g. snapshots), run them with Jest.
       - name: Run tests with coverage
