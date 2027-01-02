@@ -1,4 +1,4 @@
-import type Source from "./Source.js";
+export type Source = import("./Source");
 export type MapOptions = {
 	/**
 	 * need columns?
@@ -287,7 +287,7 @@ export type OnPotentialToken = (
 	end: number,
 	newline: boolean,
 ) => void;
-/** @import Source from "./Source.js" */
+/** @typedef {import("./Source")} Source */
 /**
  * @typedef {object} MapOptions
  * @property {boolean=} columns need columns?

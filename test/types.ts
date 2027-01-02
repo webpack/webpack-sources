@@ -26,4 +26,33 @@ const bytes: Uint8Array = source.bytes();
 // @ts-expect-error not a Buffer
 const buffer: Buffer = source.bytes();
 
-export = { bytes, buffer };
+class CustomSource extends sources.Source {
+	source() {
+		return "";
+	}
+}
+
+const instantiate = (Class: typeof sources.Source): sources.Source =>
+	new Class();
+
+// The classes are also namespaces of their helper types
+type HelperTypes = [
+	sources.Source.ClearCacheOptions,
+	sources.Source.HashLike,
+	sources.Source.MapOptions,
+	sources.Source.RawSourceMap,
+	sources.Source.SourceAndMap,
+	sources.Source.SourceValue,
+	sources.CachedSource.BufferEntry,
+	sources.CachedSource.BufferedMap,
+	sources.CachedSource.BufferedMaps,
+	sources.CachedSource.CachedData,
+	sources.CachedSource.ScopesReplay,
+	sources.CompatSource.SourceLike,
+	sources.ConcatSource.Child,
+	sources.ReplaceSource.Replacement,
+];
+
+const helperTypes: Partial<HelperTypes> = [];
+
+export = { bytes, buffer, custom: instantiate(CustomSource), helperTypes };

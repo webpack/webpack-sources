@@ -16,15 +16,15 @@
  * change for the shape of the public types.
  */
 
-import CachedSource = require("./types/CachedSource");
-import CompatSource = require("./types/CompatSource");
-import ConcatSource = require("./types/ConcatSource");
+import CachedSourceClass = require("./types/CachedSource");
+import CompatSourceClass = require("./types/CompatSource");
+import ConcatSourceClass = require("./types/ConcatSource");
 import OriginalSource = require("./types/OriginalSource");
 import PrefixSource = require("./types/PrefixSource");
 import RawSource = require("./types/RawSource");
 import ReplaceSource = require("./types/ReplaceSource");
 import SizeOnlySource = require("./types/SizeOnlySource");
-import Source = require("./types/Source");
+import SourceClass = require("./types/Source");
 import SourceMapSource = require("./types/SourceMapSource");
 import Scopes = require("./types/helpers/scopes");
 import SourceMap = require("./types/helpers/sourceMap");
@@ -51,17 +51,40 @@ declare namespace exports {
 	export type SourceValue = Types.SourceValue;
 	export type GeneratedSourceInfo = Types.GeneratedSourceInfo;
 	export type StreamChunksOptions = Types.Options;
+	// These classes are also namespaces of their helper types. `Source` has no type
+	// parameter here, so a subclass stays assignable to `typeof Source`.
+	export class Source extends SourceClass {}
+	export namespace Source {
+		export type MapOptions = Types.MapOptions;
+		export type RawSourceMap = Types.RawSourceMap;
+		export type SourceValue = Types.SourceValue;
+		export type SourceAndMap = Types.SourceAndMap;
+		export type HashLike = Types.HashLike;
+		export type ClearCacheOptions = Types.ClearCacheOptions;
+	}
+	export class CachedSource extends CachedSourceClass {}
+	export namespace CachedSource {
+		export type BufferedMap = Types.BufferedMap;
+		export type ScopesReplay = Types.ScopesReplay;
+		export type BufferEntry = Types.BufferEntry;
+		export type BufferedMaps = Types.BufferedMaps;
+		export type CachedData = Types.CachedData;
+	}
+	export class CompatSource extends CompatSourceClass {}
+	export namespace CompatSource {
+		export type SourceLike = Types.SourceLike;
+	}
+	export class ConcatSource extends ConcatSourceClass {}
+	export namespace ConcatSource {
+		export type Child = Types.Child;
+	}
 	export {
-		Source,
 		RawSource,
 		OriginalSource,
 		SourceMapSource,
-		CachedSource,
-		ConcatSource,
 		ReplaceSource,
 		PrefixSource,
 		SizeOnlySource,
-		CompatSource,
 	};
 }
 
