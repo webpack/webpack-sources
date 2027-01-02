@@ -1,6 +1,6 @@
 export = getGeneratedSourceInfo;
-import type { GeneratedSourceInfo } from "../types.js";
-/** @import { GeneratedSourceInfo } from "../types.js" */
+import type { GeneratedSourceInfo } from "./getFromStreamChunks.js";
+/** @import { GeneratedSourceInfo } from "./getFromStreamChunks.js" */
 /**
  * @param {string | undefined} source source
  * @returns {GeneratedSourceInfo} source info

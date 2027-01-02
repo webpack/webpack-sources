@@ -2,18 +2,20 @@ export = ConcatSource;
 import Source = require("./Source");
 import type {
 	Child,
-	ClearCacheOptions,
 	GeneratedSourceInfo,
 	HashLike,
-	MapOptions,
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
+} from "./helpers/getFromStreamChunks.js";
+import type {
+	MapOptions,
 	RawSourceMap,
 	SourceAndMap,
 	SourceValue,
-} from "./types.js";
+} from "./helpers/sourceMap.js";
+import type { ClearCacheOptions } from "./helpers/stringBufferUtils.js";
 /** @extends {Source<Buffer>} */
 declare class ConcatSource extends Source<Buffer> {
 	/**

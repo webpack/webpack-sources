@@ -21,7 +21,9 @@ const {
 } = require("../lib/helpers/scopes");
 
 /** @import Source from "../lib/Source.js" */
-/** @import { CachedData, MapOptions, RawSourceMap, ScopeBindings } from "../lib/types.js" */
+/** @import { ScopeBindings } from "../lib/helpers/scopes.js" */
+/** @import { MapOptions, RawSourceMap } from "../lib/helpers/sourceMap.js" */
+/** @import { CachedData } from "../lib/helpers/stringBufferUtils.js" */
 
 /**
  * @param {{ map: (options?: MapOptions) => RawSourceMap | null }} source source

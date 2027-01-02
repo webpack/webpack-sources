@@ -1,15 +1,16 @@
 export = CompatSource;
 import Source = require("./Source");
+import type { HashLike, SourceLike } from "./helpers/getFromStreamChunks.js";
 import type {
-	ClearCacheOptions,
-	HashLike,
 	MapOptions,
 	RawSourceMap,
 	SourceAndMap,
-	SourceLike,
 	SourceValue,
-} from "./types.js";
-/** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceLike, SourceValue } from "./types.js" */
+} from "./helpers/sourceMap.js";
+import type { ClearCacheOptions } from "./helpers/stringBufferUtils.js";
+/** @import { HashLike, SourceLike } from "./helpers/getFromStreamChunks.js" */
+/** @import { MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./helpers/sourceMap.js" */
+/** @import { ClearCacheOptions } from "./helpers/stringBufferUtils.js" */
 declare class CompatSource extends Source {
 	/**
 	 * @type {SourceLike}

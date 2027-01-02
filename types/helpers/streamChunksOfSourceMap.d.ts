@@ -23,5 +23,5 @@ import type {
 	OnChunk,
 	OnName,
 	OnSource,
-	RawSourceMap,
-} from "../types.js";
+} from "./getFromStreamChunks.js";
+import type { RawSourceMap } from "./sourceMap.js";

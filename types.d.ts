@@ -6,7 +6,7 @@
  * the package's public shape: every class is available as both a value and a
  * type, next to the public helper types.
  *
- * The helper types live in `lib/types.js`, because TypeScript before 7 rejects
+ * The helper types live in helpers with named exports: TypeScript before 7 rejects
  * the declarations of types next to `module.exports = value` (TS2309).
  *
  * TODO: remove this file in the next major release and point `types` in
@@ -26,10 +26,10 @@ import ReplaceSource = require("./types/ReplaceSource");
 import SizeOnlySource = require("./types/SizeOnlySource");
 import SourceClass = require("./types/Source");
 import SourceMapSource = require("./types/SourceMapSource");
+import GetFromStreamChunks = require("./types/helpers/getFromStreamChunks");
 import Scopes = require("./types/helpers/scopes");
 import SourceMap = require("./types/helpers/sourceMap");
 import StringBufferUtils = require("./types/helpers/stringBufferUtils");
-import Types = require("./types/types");
 
 declare namespace exports {
 	export namespace util {
@@ -37,46 +37,46 @@ declare namespace exports {
 		export import sourceMap = SourceMap;
 		export import stringBufferUtils = StringBufferUtils;
 	}
-	export type OnChunk = Types.OnChunk;
-	export type OnName = Types.OnName;
-	export type OnSource = Types.OnSource;
-	export type CachedData = Types.CachedData;
-	export type SourceLike = Types.SourceLike;
-	export type ConcatSourceChild = Types.Child;
+	export type OnChunk = GetFromStreamChunks.OnChunk;
+	export type OnName = GetFromStreamChunks.OnName;
+	export type OnSource = GetFromStreamChunks.OnSource;
+	export type CachedData = StringBufferUtils.CachedData;
+	export type SourceLike = GetFromStreamChunks.SourceLike;
+	export type ConcatSourceChild = GetFromStreamChunks.Child;
 	export import Replacement = ReplaceSource.Replacement;
-	export type HashLike = Types.HashLike;
-	export type MapOptions = Types.MapOptions;
-	export type RawSourceMap = Types.RawSourceMap;
-	export type SourceAndMap = Types.SourceAndMap;
-	export type SourceValue = Types.SourceValue;
-	export type GeneratedSourceInfo = Types.GeneratedSourceInfo;
-	export type StreamChunksOptions = Types.Options;
+	export type HashLike = GetFromStreamChunks.HashLike;
+	export type MapOptions = SourceMap.MapOptions;
+	export type RawSourceMap = SourceMap.RawSourceMap;
+	export type SourceAndMap = SourceMap.SourceAndMap;
+	export type SourceValue = SourceMap.SourceValue;
+	export type GeneratedSourceInfo = GetFromStreamChunks.GeneratedSourceInfo;
+	export type StreamChunksOptions = GetFromStreamChunks.Options;
 	// These classes are also namespaces of their helper types. `Source` has no type
 	// parameter here, so a subclass stays assignable to `typeof Source`.
 	export class Source extends SourceClass {}
 	export namespace Source {
-		export type MapOptions = Types.MapOptions;
-		export type RawSourceMap = Types.RawSourceMap;
-		export type SourceValue = Types.SourceValue;
-		export type SourceAndMap = Types.SourceAndMap;
-		export type HashLike = Types.HashLike;
-		export type ClearCacheOptions = Types.ClearCacheOptions;
+		export type MapOptions = SourceMap.MapOptions;
+		export type RawSourceMap = SourceMap.RawSourceMap;
+		export type SourceValue = SourceMap.SourceValue;
+		export type SourceAndMap = SourceMap.SourceAndMap;
+		export type HashLike = GetFromStreamChunks.HashLike;
+		export type ClearCacheOptions = StringBufferUtils.ClearCacheOptions;
 	}
 	export class CachedSource extends CachedSourceClass {}
 	export namespace CachedSource {
-		export type BufferedMap = Types.BufferedMap;
-		export type ScopesReplay = Types.ScopesReplay;
-		export type BufferEntry = Types.BufferEntry;
-		export type BufferedMaps = Types.BufferedMaps;
-		export type CachedData = Types.CachedData;
+		export type BufferedMap = SourceMap.BufferedMap;
+		export type ScopesReplay = Scopes.ScopesReplay;
+		export type BufferEntry = SourceMap.BufferEntry;
+		export type BufferedMaps = SourceMap.BufferedMaps;
+		export type CachedData = StringBufferUtils.CachedData;
 	}
 	export class CompatSource extends CompatSourceClass {}
 	export namespace CompatSource {
-		export type SourceLike = Types.SourceLike;
+		export type SourceLike = GetFromStreamChunks.SourceLike;
 	}
 	export class ConcatSource extends ConcatSourceClass {}
 	export namespace ConcatSource {
-		export type Child = Types.Child;
+		export type Child = GetFromStreamChunks.Child;
 	}
 	export {
 		RawSource,

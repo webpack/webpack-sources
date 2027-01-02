@@ -1,13 +1,15 @@
 export = Source;
+import type { HashLike } from "./helpers/getFromStreamChunks.js";
 import type {
-	ClearCacheOptions,
-	HashLike,
 	MapOptions,
 	RawSourceMap,
 	SourceAndMap,
 	SourceValue,
-} from "./types.js";
-/** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./types.js" */
+} from "./helpers/sourceMap.js";
+import type { ClearCacheOptions } from "./helpers/stringBufferUtils.js";
+/** @import { HashLike } from "./helpers/getFromStreamChunks.js" */
+/** @import { MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./helpers/sourceMap.js" */
+/** @import { ClearCacheOptions } from "./helpers/stringBufferUtils.js" */
 /**
  * The sources whose `bytes()` is a `Buffer` extend `Source<Buffer>`.
  * @template {Uint8Array} [Bytes=Uint8Array]

@@ -1,21 +1,25 @@
 export = CachedSource;
 import Source = require("./Source");
 import type {
-	BufferEntry,
-	BufferedMaps,
-	CachedData,
-	ClearCacheOptions,
 	GeneratedSourceInfo,
 	HashLike,
-	MapOptions,
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
+} from "./helpers/getFromStreamChunks.js";
+import type {
+	BufferEntry,
+	BufferedMaps,
+	MapOptions,
 	RawSourceMap,
 	SourceAndMap,
 	SourceValue,
-} from "./types.js";
+} from "./helpers/sourceMap.js";
+import type {
+	CachedData,
+	ClearCacheOptions,
+} from "./helpers/stringBufferUtils.js";
 /** @extends {Source<Buffer>} */
 declare class CachedSource extends Source<Buffer> {
 	/**

@@ -19,4 +19,4 @@ import type {
 	OnChunk,
 	OnName,
 	OnSource,
-} from "../types.js";
+} from "./getFromStreamChunks.js";

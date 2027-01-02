@@ -1,12 +1,13 @@
 export = SizeOnlySource;
 import Source = require("./Source");
+import type { HashLike } from "./helpers/getFromStreamChunks.js";
 import type {
-	HashLike,
 	MapOptions,
 	RawSourceMap,
 	SourceValue,
-} from "./types.js";
-/** @import { HashLike, MapOptions, RawSourceMap, SourceValue } from "./types.js" */
+} from "./helpers/sourceMap.js";
+/** @import { HashLike } from "./helpers/getFromStreamChunks.js" */
+/** @import { MapOptions, RawSourceMap, SourceValue } from "./helpers/sourceMap.js" */
 /** @extends {Source<Buffer>} */
 declare class SizeOnlySource extends Source<Buffer> {
 	/**

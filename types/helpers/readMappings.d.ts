@@ -1,8 +1,17 @@
 export = readMappings;
-import type { OnMapping } from "../types.js";
 /**
  * @param {string} mappings the mappings string
- * @param {OnMapping} onMapping called for each mapping
+ * @param {(generatedLine: number, generatedColumn: number, sourceIndex: number, originalLine: number, originalColumn: number, nameIndex: number) => void} onMapping called for each mapping
  * @returns {void}
  */
-declare const readMappings: (mappings: string, onMapping: OnMapping) => void;
+declare const readMappings: (
+	mappings: string,
+	onMapping: (
+		generatedLine: number,
+		generatedColumn: number,
+		sourceIndex: number,
+		originalLine: number,
+		originalColumn: number,
+		nameIndex: number,
+	) => void,
+) => void;

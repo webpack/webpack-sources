@@ -1,5 +1,5 @@
 export = _exports;
-/** @import { GeneratedSourceInfo, OnChunk, OnName, OnSource, Options, SourceMaybeWithStreamChunksFunction } from "../types.js" */
+/** @import { GeneratedSourceInfo, OnChunk, OnName, OnSource, Options, SourceMaybeWithStreamChunksFunction } from "./getFromStreamChunks.js" */
 /**
  * @param {SourceMaybeWithStreamChunksFunction} source source
  * @param {Options} options options
@@ -22,4 +22,4 @@ import type {
 	OnSource,
 	Options,
 	SourceMaybeWithStreamChunksFunction,
-} from "../types.js";
+} from "./getFromStreamChunks.js";

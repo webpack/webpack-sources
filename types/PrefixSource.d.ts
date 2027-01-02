@@ -1,18 +1,20 @@
 export = PrefixSource;
 import Source = require("./Source");
 import type {
-	ClearCacheOptions,
 	GeneratedSourceInfo,
 	HashLike,
-	MapOptions,
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
+} from "./helpers/getFromStreamChunks.js";
+import type {
+	MapOptions,
 	RawSourceMap,
 	SourceAndMap,
 	SourceValue,
-} from "./types.js";
+} from "./helpers/sourceMap.js";
+import type { ClearCacheOptions } from "./helpers/stringBufferUtils.js";
 /** @extends {Source<Buffer>} */
 declare class PrefixSource extends Source<Buffer> {
 	/**

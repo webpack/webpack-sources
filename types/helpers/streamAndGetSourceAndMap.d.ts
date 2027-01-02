@@ -5,9 +5,9 @@ import type {
 	OnName,
 	OnSource,
 	Options,
-	RawSourceMap,
 	SourceMaybeWithStreamChunksFunction,
-} from "../types.js";
+} from "./getFromStreamChunks.js";
+import type { RawSourceMap } from "./sourceMap.js";
 /**
  * @param {SourceMaybeWithStreamChunksFunction} inputSource input source
  * @param {Options} options options

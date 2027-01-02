@@ -4,9 +4,10 @@ import type {
 	OnChunk as onChunk,
 	OnName,
 	OnSource,
-	RawSourceMap,
-} from "../types.js";
-/** @import { GeneratedSourceInfo, OnChunk as onChunk, OnName, OnSource, RawSourceMap } from "../types.js" */
+} from "./getFromStreamChunks.js";
+import type { RawSourceMap } from "./sourceMap.js";
+/** @import { GeneratedSourceInfo, OnChunk as onChunk, OnName, OnSource } from "./getFromStreamChunks.js" */
+/** @import { RawSourceMap } from "./sourceMap.js" */
 /**
  * @param {string} source source
  * @param {RawSourceMap} sourceMap source map
