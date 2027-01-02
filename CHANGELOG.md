@@ -1,5 +1,17 @@
 # webpack-sources
 
+## 3.8.2
+
+### Patch Changes
+
+- Keep `$` in the prefix of `PrefixSource` as is. Prefixes such as `$&` or `$$` were changed on every line but the first. (by [@alexander-akait](https://github.com/alexander-akait) in [#351](https://github.com/webpack/webpack-sources/pull/351))
+
+- Fix the source map of `PrefixSource` when the wrapped source is empty: code after it on the same line was mapped too far left. (by [@alexander-akait](https://github.com/alexander-akait) in [#351](https://github.com/webpack/webpack-sources/pull/351))
+
+- Fix the source map of `ReplaceSource` when a line break is removed and nothing is inserted in its place. (by [@alexander-akait](https://github.com/alexander-akait) in [#351](https://github.com/webpack/webpack-sources/pull/351))
+
+- Support TypeScript versions before 5.7 in the type declarations. (by [@alexander-akait](https://github.com/alexander-akait) in [#353](https://github.com/webpack/webpack-sources/pull/353))
+
 ## 3.8.1
 
 ### Patch Changes
