@@ -636,7 +636,7 @@ if (typeof TextEncoder !== "undefined") {
 				},
 			};
 			cached.updateHash(
-				/** @type {import("../lib/Source").HashLike} */ (
+				/** @type {import("../lib/types").HashLike} */ (
 					/** @type {unknown} */ (hash)
 				),
 			);
@@ -656,7 +656,7 @@ if (typeof TextEncoder !== "undefined") {
 			assert.strictEqual(fromString.size(), data.size);
 			const big = new lib.CachedSource(new lib.RawSource("x".repeat(20000)));
 			big.updateHash(
-				/** @type {import("../lib/Source").HashLike} */ (
+				/** @type {import("../lib/types").HashLike} */ (
 					/** @type {unknown} */ (hash)
 				),
 			);
@@ -703,7 +703,7 @@ if (typeof TextEncoder !== "undefined") {
 			}
 			/** @type {(string | Uint8Array)[]} */
 			const parts = [];
-			const hash = /** @type {import("../lib/Source").HashLike} */ (
+			const hash = /** @type {import("../lib/types").HashLike} */ (
 				/** @type {unknown} */ ({
 					/**
 					 * @param {string | Uint8Array} data data

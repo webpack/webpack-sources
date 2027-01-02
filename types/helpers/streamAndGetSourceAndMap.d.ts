@@ -1,13 +1,13 @@
 export = streamAndGetSourceAndMap;
-import type { RawSourceMap } from "../Source.js";
-import type { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js";
 import type {
+	GeneratedSourceInfo,
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
+	RawSourceMap,
 	SourceMaybeWithStreamChunksFunction,
-} from "./streamChunks.js";
+} from "../types.js";
 /**
  * @param {SourceMaybeWithStreamChunksFunction} inputSource input source
  * @param {Options} options options

@@ -1,5 +1,5 @@
 export { originalPositionFor };
-import type { RawSourceMap } from "../Source.js";
+import type { RawSourceMap } from "../types.js";
 export type OriginalPosition = {
 	/**
 	 * source, joined with the map's `sourceRoot`
@@ -18,7 +18,7 @@ export type OriginalPosition = {
 	 */
 	name: string | null;
 };
-/** @import { RawSourceMap } from "../Source.js" */
+/** @import { RawSourceMap } from "../types.js" */
 /**
  * Where a generated position came from: `line` counts from one, `column`
  * from zero, as in a stack trace.

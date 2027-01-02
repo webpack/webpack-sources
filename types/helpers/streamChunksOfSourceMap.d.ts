@@ -18,6 +18,10 @@ declare function _exports(
 	finalSource: boolean,
 	columns: boolean,
 ): GeneratedSourceInfo;
-import type { RawSourceMap } from "../Source.js";
-import type { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js";
-import type { OnChunk, OnName, OnSource } from "./streamChunks.js";
+import type {
+	GeneratedSourceInfo,
+	OnChunk,
+	OnName,
+	OnSource,
+	RawSourceMap,
+} from "../types.js";

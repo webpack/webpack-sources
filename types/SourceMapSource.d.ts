@@ -2,23 +2,20 @@ export = SourceMapSource;
 import Source = require("./Source");
 import type {
 	ClearCacheOptions,
+	GeneratedSourceInfo,
 	HashLike,
 	MapOptions,
-	RawSourceMap,
-	SourceAndMap,
-	SourceValue,
-} from "./Source.js";
-import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
-import type {
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
-} from "./helpers/streamChunks.js";
-/** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./Source.js" */
-/** @import { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js" */
-/** @import { OnChunk, OnName, OnSource, Options } from "./helpers/streamChunks.js" */
-declare class SourceMapSource extends Source {
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./types.js";
+/** @import { ClearCacheOptions, GeneratedSourceInfo, HashLike, MapOptions, OnChunk, OnName, OnSource, Options, RawSourceMap, SourceAndMap, SourceValue } from "./types.js" */
+/** @extends {Source<Buffer>} */
+declare class SourceMapSource extends Source<Buffer> {
 	/**
 	 * @type {undefined | string}
 	 */
@@ -43,7 +40,8 @@ declare class SourceMapSource extends Source {
 	_sourceMapAsBuffer: undefined | Buffer;
 	_hasOriginalSource: boolean;
 	_originalSourceAsString: string | undefined;
-	_originalSourceAsBuffer: Buffer<ArrayBufferLike> | undefined;
+	/** @type {Buffer | undefined} */
+	_originalSourceAsBuffer: Buffer | undefined;
 	_hasInnerSourceMap: boolean;
 	/**
 	 * @type {undefined | RawSourceMap}
@@ -104,13 +102,19 @@ declare class SourceMapSource extends Source {
 	_originalSourceBuffer(): undefined | Buffer;
 	_originalSourceString(): string | undefined;
 	_innerSourceMapObject(): any;
-	_innerSourceMapBuffer(): Buffer<ArrayBufferLike> | undefined;
+	/**
+	 * @returns {Buffer | undefined} buffer
+	 */
+	_innerSourceMapBuffer(): Buffer | undefined;
 	/**
 	 * @returns {string} result
 	 */
 	_innerSourceMapString(): string;
 	_sourceMapObject(): any;
-	_sourceMapBuffer(): Buffer<ArrayBufferLike>;
+	/**
+	 * @returns {Buffer} buffer
+	 */
+	_sourceMapBuffer(): Buffer;
 	_sourceMapString(): string;
 	/**
 	 * @param {MapOptions=} options map options
@@ -158,6 +162,4 @@ declare class SourceMapSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
-	bytes: SourceMapSource["buffer"];
-	bytesList: SourceMapSource["buffers"];
 }

@@ -1,10 +1,12 @@
 export = streamChunksOfCombinedSourceMap;
-import type { RawSourceMap } from "../Source.js";
-import type { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js";
-import type { OnChunk as onChunk, OnName, OnSource } from "./streamChunks.js";
-/** @import { RawSourceMap } from "../Source.js" */
-/** @import { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js" */
-/** @import { OnChunk as onChunk, OnName, OnSource } from "./streamChunks.js" */
+import type {
+	GeneratedSourceInfo,
+	OnChunk as onChunk,
+	OnName,
+	OnSource,
+	RawSourceMap,
+} from "../types.js";
+/** @import { GeneratedSourceInfo, OnChunk as onChunk, OnName, OnSource, RawSourceMap } from "../types.js" */
 /**
  * @param {string} source source
  * @param {RawSourceMap} sourceMap source map

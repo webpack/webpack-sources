@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "es2018",
     "module": "commonjs",
+    "moduleDetection": "force",
     "lib": ["es2018"],
     "allowJs": true,
     "checkJs": true,

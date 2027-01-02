@@ -2,20 +2,19 @@ export = PrefixSource;
 import Source = require("./Source");
 import type {
 	ClearCacheOptions,
+	GeneratedSourceInfo,
 	HashLike,
 	MapOptions,
-	RawSourceMap,
-	SourceAndMap,
-	SourceValue,
-} from "./Source.js";
-import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
-import type {
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
-} from "./helpers/streamChunks.js";
-declare class PrefixSource extends Source {
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./types.js";
+/** @extends {Source<Buffer>} */
+declare class PrefixSource extends Source<Buffer> {
 	/**
 	 * @type {string}
 	 */
@@ -30,6 +29,9 @@ declare class PrefixSource extends Source {
 	 */
 	constructor(prefix: string, source: string | Uint8Array | Source);
 	getPrefix(): string;
+	/**
+	 * @returns {Source} original source
+	 */
 	original(): Source;
 	/**
 	 * @returns {SourceValue} source
@@ -81,6 +83,4 @@ declare class PrefixSource extends Source {
 		options?: ClearCacheOptions | undefined,
 		visited?: WeakSet<Source> | undefined,
 	): void;
-	bytes: PrefixSource["buffer"];
-	bytesList: PrefixSource["buffers"];
 }

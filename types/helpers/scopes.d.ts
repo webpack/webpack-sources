@@ -3,8 +3,7 @@ export { collectSourceScopes };
 export { createScopeCollector };
 export { createScopesWriter };
 export { encodeScopes };
-import type { RawSourceMap } from "../Source.js";
-import type { ScopeBindings } from "./streamChunks.js";
+import type { RawSourceMap, ScopeBindings } from "../types.js";
 export type ScopePosition = {
 	/**
 	 * line

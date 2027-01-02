@@ -6,66 +6,10 @@ import type {
 	MapOptions,
 	RawSourceMap,
 	SourceAndMap,
+	SourceLike,
 	SourceValue,
-} from "./Source.js";
-type SourceLike = {
-	/**
-	 * source
-	 */
-	source: () => SourceValue;
-	/**
-	 * buffer
-	 */
-	buffer?: (() => Buffer) | undefined;
-	/**
-	 * buffers
-	 */
-	buffers?: (() => Buffer[]) | undefined;
-	/**
-	 * bytes
-	 */
-	bytes?: (() => Uint8Array) | undefined;
-	/**
-	 * list of bytes
-	 */
-	bytesList?: (() => Uint8Array[]) | undefined;
-	/**
-	 * size
-	 */
-	size?: (() => number) | undefined;
-	/**
-	 * map
-	 */
-	map?: ((options?: MapOptions) => RawSourceMap | null) | undefined;
-	/**
-	 * source and map
-	 */
-	sourceAndMap?: ((options?: MapOptions) => SourceAndMap) | undefined;
-	/**
-	 * hash updater
-	 */
-	updateHash?: ((hash: HashLike) => void) | undefined;
-	/**
-	 * clear cache
-	 */
-	clearCache?:
-		| ((options?: ClearCacheOptions, visited?: WeakSet<Source>) => void)
-		| undefined;
-};
-/** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./Source.js" */
-/**
- * @typedef {object} SourceLike
- * @property {() => SourceValue} source source
- * @property {(() => Buffer)=} buffer buffer
- * @property {(() => Buffer[])=} buffers buffers
- * @property {(() => Uint8Array)=} bytes bytes
- * @property {(() => Uint8Array[])=} bytesList list of bytes
- * @property {(() => number)=} size size
- * @property {((options?: MapOptions) => RawSourceMap | null)=} map map
- * @property {((options?: MapOptions) => SourceAndMap)=} sourceAndMap source and map
- * @property {((hash: HashLike) => void)=} updateHash hash updater
- * @property {((options?: ClearCacheOptions, visited?: WeakSet<Source>) => void)=} clearCache clear cache
- */
+} from "./types.js";
+/** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceLike, SourceValue } from "./types.js" */
 declare class CompatSource extends Source {
 	/**
 	 * @type {SourceLike}
@@ -137,7 +81,4 @@ declare class CompatSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
-}
-declare namespace CompatSource {
-	export { SourceLike };
 }

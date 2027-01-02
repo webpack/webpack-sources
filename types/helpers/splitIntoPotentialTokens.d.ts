@@ -1,12 +1,5 @@
 export = splitIntoPotentialTokens;
-type OnPotentialToken = (start: number, end: number, newline: boolean) => void;
-/**
- * @callback OnPotentialToken
- * @param {number} start start offset (inclusive)
- * @param {number} end end offset (exclusive)
- * @param {boolean} newline whether the token ends with a `\n`
- * @returns {void}
- */
+import type { OnPotentialToken } from "../types.js";
 /**
  * Streaming core: report each potential token by its `[start, end)` bounds
  * instead of materialising substrings. The single real consumer
@@ -26,7 +19,4 @@ declare const eachPotentialToken: (
 declare function splitIntoPotentialTokens(str: string): string[] | null;
 declare namespace splitIntoPotentialTokens {
 	export { eachPotentialToken };
-}
-declare namespace splitIntoPotentialTokens {
-	export { OnPotentialToken };
 }

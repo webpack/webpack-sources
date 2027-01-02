@@ -6,8 +6,12 @@ export declare var getSourceAndMap: (
 	inputSource: SourceLikeWithStreamChunks,
 	options?: Options | undefined,
 ) => SourceAndMap;
-import type { RawSourceMap, SourceAndMap } from "../Source.js";
-import type { Options, StreamChunksFunction } from "./streamChunks.js";
+import type {
+	Options,
+	RawSourceMap,
+	SourceAndMap,
+	StreamChunksFunction,
+} from "../types.js";
 export type SourceLikeWithStreamChunks = {
 	streamChunks: StreamChunksFunction;
 };

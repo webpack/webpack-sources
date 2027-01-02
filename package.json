@@ -26,7 +26,7 @@
     "fmt:base": "prettier --cache --ignore-unknown .",
     "fix": "npm run fix:code && npm run build:types",
     "fix:code": "npm run lint:code -- --fix",
-    "build:types": "del-cli types && tsc -p tsconfig.types.json && node ./scripts/fix-types.mjs && prettier --log-level warn --write types",
+    "build:types": "del-cli types && tsc -p tsconfig.types.json && prettier --log-level warn --write types",
     "pretest": "npm run lint",
     "test": "node --require ./test/helpers/validate-mappings.js --test --test-reporter=dot \"test/*.js\"",
     "test:coverage": "node --require ./test/helpers/validate-mappings.js --test --experimental-test-coverage --test-coverage-include=\"lib/**\" --test-reporter=dot --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"test/*.js\"",

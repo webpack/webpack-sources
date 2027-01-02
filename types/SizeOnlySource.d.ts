@@ -5,9 +5,10 @@ import type {
 	MapOptions,
 	RawSourceMap,
 	SourceValue,
-} from "./Source.js";
-/** @import { HashLike, MapOptions, RawSourceMap, SourceValue } from "./Source.js" */
-declare class SizeOnlySource extends Source {
+} from "./types.js";
+/** @import { HashLike, MapOptions, RawSourceMap, SourceValue } from "./types.js" */
+/** @extends {Source<Buffer>} */
+declare class SizeOnlySource extends Source<Buffer> {
 	/**
 	 * @type {number}
 	 */
@@ -43,6 +44,4 @@ declare class SizeOnlySource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
-	bytes: SizeOnlySource["buffer"];
-	bytesList: SizeOnlySource["buffers"];
 }

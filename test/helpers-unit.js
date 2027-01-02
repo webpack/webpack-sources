@@ -222,7 +222,7 @@ describe("getFromStreamChunks", () => {
 
 	it("getMap fills missing source and name indices with null", () => {
 		const map =
-			/** @type {import("../lib/Source").RawSourceMap} */
+			/** @type {import("../lib/types").RawSourceMap} */
 			(getMap(makeSparseSource()));
 		assert.notStrictEqual(map, null);
 		assert.deepStrictEqual(map.sources, ["first.js", null, "third.js"]);
@@ -236,7 +236,7 @@ describe("getFromStreamChunks", () => {
 
 	it("getSourceAndMap fills missing source and name indices with null", () => {
 		const { map, source } = getSourceAndMap(makeSparseSource());
-		const m = /** @type {import("../lib/Source").RawSourceMap} */ (map);
+		const m = /** @type {import("../lib/types").RawSourceMap} */ (map);
 		assert.strictEqual(source, "xy");
 		assert.notStrictEqual(m, null);
 		assert.deepStrictEqual(m.sources, ["first.js", null, "third.js"]);
@@ -289,7 +289,7 @@ describe("streamAndGetSourceAndMap", () => {
 			},
 		);
 		const { map: rawMap } = result;
-		const map = /** @type {import("../lib/Source").RawSourceMap} */ (rawMap);
+		const map = /** @type {import("../lib/types").RawSourceMap} */ (rawMap);
 		assert.strictEqual(result.source, "xy");
 		assert.deepStrictEqual(map.sources, ["first.js", null, "third.js"]);
 		assert.deepStrictEqual(map.names, ["alpha", null, "gamma"]);

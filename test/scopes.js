@@ -20,9 +20,8 @@ const {
 	encodeScopes,
 } = require("../lib/helpers/scopes");
 
-/** @import Source, { MapOptions, RawSourceMap } from "../lib/Source.js" */
-/** @import { ScopeBindings } from "../lib/helpers/streamChunks.js" */
-/** @import { CachedData } from "../lib/CachedSource.js" */
+/** @import Source from "../lib/Source.js" */
+/** @import { CachedData, MapOptions, RawSourceMap, ScopeBindings } from "../lib/types.js" */
 
 /**
  * @param {{ map: (options?: MapOptions) => RawSourceMap | null }} source source
