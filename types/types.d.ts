@@ -132,7 +132,7 @@ export type StreamChunksFunction = (
 	onChunk: OnChunk,
 	onSource: OnSource,
 	onName: OnName,
-) => any;
+) => GeneratedSourceInfo;
 export type SourceMaybeWithStreamChunksFunction = Source & {
 	streamChunks?: StreamChunksFunction;
 };
@@ -341,6 +341,7 @@ export type OnPotentialToken = (
  * @param {OnChunk} onChunk on chunk
  * @param {OnSource} onSource on source
  * @param {OnName} onName on name
+ * @returns {GeneratedSourceInfo} generated source info
  */
 /** @typedef {Source & { streamChunks?: StreamChunksFunction }} SourceMaybeWithStreamChunksFunction */
 /**

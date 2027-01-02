@@ -6,6 +6,13 @@ export default defineConfig([
 		extends: [config],
 	},
 	{
+		// Use `unknown` or an exact type instead of `any`
+		files: ["**/*.{js,mjs}"],
+		rules: {
+			"jsdoc/reject-any-type": "error",
+		},
+	},
+	{
 		// Tests and benchmarks call `Source#map()` only for the work it does;
 		// the rule takes it for `Array#map()`.
 		files: ["test/**/*.js", "benchmark/**/*.{js,mjs}"],

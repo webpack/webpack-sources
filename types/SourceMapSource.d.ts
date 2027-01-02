@@ -101,7 +101,10 @@ declare class SourceMapSource extends Source<Buffer> {
 	 */
 	_originalSourceBuffer(): undefined | Buffer;
 	_originalSourceString(): string | undefined;
-	_innerSourceMapObject(): any;
+	/**
+	 * @returns {RawSourceMap | undefined} inner source map
+	 */
+	_innerSourceMapObject(): RawSourceMap | undefined;
 	/**
 	 * @returns {Buffer | undefined} buffer
 	 */
@@ -110,7 +113,10 @@ declare class SourceMapSource extends Source<Buffer> {
 	 * @returns {string} result
 	 */
 	_innerSourceMapString(): string;
-	_sourceMapObject(): any;
+	/**
+	 * @returns {RawSourceMap} source map
+	 */
+	_sourceMapObject(): RawSourceMap;
 	/**
 	 * @returns {Buffer} buffer
 	 */
