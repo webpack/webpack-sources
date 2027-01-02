@@ -4,6 +4,43 @@ export { enterStringInterningRange };
 export { exitStringInterningRange };
 export { internString };
 export { isDualStringBufferCachingEnabled };
+import type { BufferedMaps } from "./sourceMap.js";
+export type CachedData = {
+	/**
+	 * source
+	 */
+	source?: boolean | undefined;
+	/**
+	 * buffer
+	 */
+	buffer: Buffer;
+	/**
+	 * size
+	 */
+	size?: number | undefined;
+	/**
+	 * maps
+	 */
+	maps: BufferedMaps;
+	/**
+	 * hash
+	 */
+	hash?: (string | Buffer)[] | undefined;
+};
+export type ClearCacheOptions = {
+	/**
+	 * drop cached source maps (default `true`)
+	 */
+	maps?: boolean | undefined;
+	/**
+	 * drop cached source/buffer copies (default `true`)
+	 */
+	source?: boolean | undefined;
+	/**
+	 * drop the parsed object form of cached source maps on `SourceMapSource` instances (default `false` — re-parsing JSON is significantly more expensive than `toString`). Only takes effect when a serialized form (buffer or string) is also retained, so the data remains recoverable.
+	 */
+	parsedMap?: boolean | undefined;
+};
 /**
  * @returns {boolean} Whether the optimization to cache copies of both the
  * string and buffer version of source content is enabled. This is enabled by

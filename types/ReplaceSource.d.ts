@@ -1,20 +1,20 @@
 export = ReplaceSource;
 import Source = require("./Source");
 import type {
-	ClearCacheOptions,
+	GeneratedSourceInfo,
 	HashLike,
-	MapOptions,
-	RawSourceMap,
-	SourceAndMap,
-	SourceValue,
-} from "./Source.js";
-import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
-import type {
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
-} from "./helpers/streamChunks.js";
+} from "./helpers/getFromStreamChunks.js";
+import type {
+	MapOptions,
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./helpers/sourceMap.js";
+import type { ClearCacheOptions } from "./helpers/stringBufferUtils.js";
 declare class Replacement {
 	start: number;
 	end: number;
@@ -34,7 +34,8 @@ declare class Replacement {
 		name?: string | undefined,
 	);
 }
-declare class ReplaceSource extends Source {
+/** @extends {Source<Buffer>} */
+declare class ReplaceSource extends Source<Buffer> {
 	/**
 	 * @type {Source}
 	 */
@@ -98,6 +99,9 @@ declare class ReplaceSource extends Source {
 	 * @returns {SourceAndMap} source and map
 	 */
 	sourceAndMap(options?: MapOptions | undefined): SourceAndMap;
+	/**
+	 * @returns {Source} original source
+	 */
 	original(): Source;
 	_sortReplacements(): void;
 	/**
@@ -136,8 +140,6 @@ declare class ReplaceSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
-	bytes: ReplaceSource["buffer"];
-	bytesList: ReplaceSource["buffers"];
 }
 declare namespace ReplaceSource {
 	export { Replacement };

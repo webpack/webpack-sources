@@ -6,6 +6,13 @@ export default defineConfig([
 		extends: [config],
 	},
 	{
+		// Use `unknown` or an exact type instead of `any`
+		files: ["**/*.{js,mjs}"],
+		rules: {
+			"jsdoc/reject-any-type": "error",
+		},
+	},
+	{
 		// Tests and benchmarks call `Source#map()` only for the work it does;
 		// the rule takes it for `Array#map()`.
 		files: ["test/**/*.js", "benchmark/**/*.{js,mjs}"],
@@ -33,9 +40,8 @@ export default defineConfig([
 	{
 		// Benchmarks run only on a modern LTS Node (see .github/workflows/benchmarks.yml)
 		// so we disable the engine-version-aware rules and other style checks
-		// that don't make sense for benchmark entry points. Same for the scripts
-		// used to build the package.
-		files: ["benchmark/**/*.{js,mjs}", "scripts/**/*.mjs"],
+		// that don't make sense for benchmark entry points.
+		files: ["benchmark/**/*.{js,mjs}"],
 		languageOptions: {
 			sourceType: "module",
 			ecmaVersion: "latest",

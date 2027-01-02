@@ -11,7 +11,7 @@ const { ReplaceSource } = require("../");
 const { Source } = require("../");
 const streamChunks = require("../lib/helpers/streamChunks");
 
-/** @import { RawSourceMap } from "../lib/Source.js" */
+/** @import { RawSourceMap } from "../lib/helpers/sourceMap.js" */
 const {
 	disableDualStringBufferCaching,
 	enableDualStringBufferCaching,

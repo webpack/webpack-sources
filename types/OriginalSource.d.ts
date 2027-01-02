@@ -1,25 +1,27 @@
 export = OriginalSource;
 import Source = require("./Source");
 import type {
-	ClearCacheOptions,
+	GeneratedSourceInfo,
 	HashLike,
-	MapOptions,
-	RawSourceMap,
-	SourceAndMap,
-	SourceValue,
-} from "./Source.js";
-import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
-import type {
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
-	ScopeBindings,
-} from "./helpers/streamChunks.js";
-/** @import { ClearCacheOptions, HashLike, MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./Source.js" */
-/** @import { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js" */
-/** @import { OnChunk, OnName, OnSource, Options, ScopeBindings } from "./helpers/streamChunks.js" */
-declare class OriginalSource extends Source {
+} from "./helpers/getFromStreamChunks.js";
+import type { ScopeBindings } from "./helpers/scopes.js";
+import type {
+	MapOptions,
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./helpers/sourceMap.js";
+import type { ClearCacheOptions } from "./helpers/stringBufferUtils.js";
+/** @import { GeneratedSourceInfo, HashLike, OnChunk, OnName, OnSource, Options } from "./helpers/getFromStreamChunks.js" */
+/** @import { ScopeBindings } from "./helpers/scopes.js" */
+/** @import { MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./helpers/sourceMap.js" */
+/** @import { ClearCacheOptions } from "./helpers/stringBufferUtils.js" */
+/** @extends {Source<Buffer>} */
+declare class OriginalSource extends Source<Buffer> {
 	/**
 	 * @type {undefined | string}
 	 */
@@ -107,6 +109,4 @@ declare class OriginalSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
-	bytes: OriginalSource["buffer"];
-	bytesList: OriginalSource["buffers"];
 }

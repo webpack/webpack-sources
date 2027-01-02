@@ -1,6 +1,6 @@
 export = getSource;
-import type { RawSourceMap } from "../Source.js";
-/** @import { RawSourceMap } from "../Source.js" */
+import type { RawSourceMap } from "./sourceMap.js";
+/** @import { RawSourceMap } from "./sourceMap.js" */
 /**
  * @param {RawSourceMap} sourceMap source map
  * @param {number} index index

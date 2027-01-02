@@ -1,23 +1,23 @@
 export = ConcatSource;
 import Source = require("./Source");
-import type { SourceLike } from "./CompatSource.js";
 import type {
-	ClearCacheOptions,
+	Child,
+	GeneratedSourceInfo,
 	HashLike,
-	MapOptions,
-	RawSourceMap,
-	SourceAndMap,
-	SourceValue,
-} from "./Source.js";
-import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
-import type {
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
-} from "./helpers/streamChunks.js";
-type Child = string | Source | SourceLike;
-declare class ConcatSource extends Source {
+} from "./helpers/getFromStreamChunks.js";
+import type {
+	MapOptions,
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./helpers/sourceMap.js";
+import type { ClearCacheOptions } from "./helpers/stringBufferUtils.js";
+/** @extends {Source<Buffer>} */
+declare class ConcatSource extends Source<Buffer> {
 	/**
 	 * @type {Child[]}
 	 */
@@ -107,9 +107,4 @@ declare class ConcatSource extends Source {
 	 */
 	updateHash(hash: HashLike): void;
 	_optimize(): void;
-	bytes: ConcatSource["buffer"];
-	bytesList: ConcatSource["buffers"];
-}
-declare namespace ConcatSource {
-	export { Child };
 }

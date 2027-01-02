@@ -3,8 +3,18 @@ export { collectSourceScopes };
 export { createScopeCollector };
 export { createScopesWriter };
 export { encodeScopes };
-import type { RawSourceMap } from "../Source.js";
-import type { ScopeBindings } from "./streamChunks.js";
+import type { RawSourceMap } from "./sourceMap.js";
+export type ScopeBindings = Map<string, string>;
+export type ScopesReplay = {
+	/**
+	 * bindings by source index
+	 */
+	bindings: (ScopeBindings | undefined)[];
+	/**
+	 * number of names the stream reported
+	 */
+	names: number;
+};
 export type ScopePosition = {
 	/**
 	 * line

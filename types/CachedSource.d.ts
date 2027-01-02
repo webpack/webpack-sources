@@ -1,98 +1,27 @@
 export = CachedSource;
 import Source = require("./Source");
 import type {
-	ClearCacheOptions,
+	GeneratedSourceInfo,
 	HashLike,
-	MapOptions,
-	RawSourceMap,
-	SourceAndMap,
-	SourceValue,
-} from "./Source.js";
-import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
-import type {
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
-	ScopeBindings,
-} from "./helpers/streamChunks.js";
-type BufferedMap = {
-	/**
-	 * version
-	 */
-	version: number;
-	/**
-	 * sources
-	 */
-	sources: string[];
-	/**
-	 * name
-	 */
-	names: string[];
-	/**
-	 * source root
-	 */
-	sourceRoot?: string | undefined;
-	/**
-	 * sources content
-	 */
-	sourcesContent?: (Buffer | "")[] | undefined;
-	/**
-	 * mappings
-	 */
-	mappings?: Buffer | undefined;
-	/**
-	 * file
-	 */
-	file: string;
-};
-type ScopesReplay = {
-	/**
-	 * bindings by source index
-	 */
-	bindings: (ScopeBindings | undefined)[];
-	/**
-	 * number of names the stream reported
-	 */
-	names: number;
-};
-type BufferEntry = {
-	map?: null | RawSourceMap;
-	bufferedMap?: null | BufferedMap;
-	scopes?: ScopesReplay;
-};
-type BufferedMaps = Map<string, BufferEntry>;
-type CachedData = {
-	/**
-	 * source
-	 */
-	source?: boolean | undefined;
-	/**
-	 * buffer
-	 */
-	buffer: Buffer;
-	/**
-	 * size
-	 */
-	size?: number | undefined;
-	/**
-	 * maps
-	 */
-	maps: BufferedMaps;
-	/**
-	 * hash
-	 */
-	hash?: (string | Buffer)[] | undefined;
-};
-/**
- * @typedef {object} CachedData
- * @property {boolean=} source source
- * @property {Buffer} buffer buffer
- * @property {number=} size size
- * @property {BufferedMaps} maps maps
- * @property {(string | Buffer)[]=} hash hash
- */
-declare class CachedSource extends Source {
+} from "./helpers/getFromStreamChunks.js";
+import type {
+	BufferEntry,
+	BufferedMaps,
+	MapOptions,
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./helpers/sourceMap.js";
+import type {
+	CachedData,
+	ClearCacheOptions,
+} from "./helpers/stringBufferUtils.js";
+/** @extends {Source<Buffer>} */
+declare class CachedSource extends Source<Buffer> {
 	/**
 	 * @type {Source | (() => Source)}
 	 */
@@ -121,7 +50,7 @@ declare class CachedSource extends Source {
 	 * @type {(string | Buffer)[] | undefined}
 	 */
 	_cachedHashUpdate: (string | Buffer)[] | undefined;
-	_cachedBuffers: Buffer<ArrayBufferLike>[] | undefined;
+	_cachedBuffers: Buffer[] | undefined;
 	/**
 	 * @param {Source | (() => Source)} source source
 	 * @param {CachedData=} cachedData cached data
@@ -140,7 +69,13 @@ declare class CachedSource extends Source {
 	 * @returns {CachedData} cached data
 	 */
 	getCachedData(): CachedData;
+	/**
+	 * @returns {Source | (() => Source)} the source, or the function creating it
+	 */
 	originalLazy(): Source | (() => Source);
+	/**
+	 * @returns {Source} original source
+	 */
 	original(): Source;
 	/**
 	 * @returns {SourceValue} source
@@ -213,9 +148,4 @@ declare class CachedSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
-	bytes: CachedSource["buffer"];
-	bytesList: CachedSource["buffers"];
-}
-declare namespace CachedSource {
-	export { BufferedMap, ScopesReplay, BufferEntry, BufferedMaps, CachedData };
 }

@@ -1,132 +1,20 @@
 export = Source;
-type MapOptions = {
-	/**
-	 * need columns?
-	 */
-	columns?: boolean | undefined;
-	/**
-	 * is module
-	 */
-	module?: boolean | undefined;
-	/**
-	 * emit the `scopes` field from the bindings the sources declare
-	 */
-	scopes?: boolean | undefined;
-};
-type RawSourceMap = {
-	/**
-	 * version
-	 */
-	version: number;
-	/**
-	 * sources
-	 */
-	sources: string[];
-	/**
-	 * names
-	 */
-	names: string[];
-	/**
-	 * source root
-	 */
-	sourceRoot?: string | undefined;
-	/**
-	 * sources content
-	 */
-	sourcesContent?: string[] | undefined;
-	/**
-	 * mappings
-	 */
-	mappings: string;
-	/**
-	 * file
-	 */
-	file: string;
-	/**
-	 * debug id
-	 */
-	debugId?: string | undefined;
-	/**
-	 * ignore list
-	 */
-	ignoreList?: number[] | undefined;
-	/**
-	 * encoded `scopes` field of the "Scopes" proposal
-	 */
-	scopes?: string | undefined;
-};
-type SourceValue = string | Buffer;
-type SourceAndMap = {
-	/**
-	 * source
-	 */
-	source: SourceValue;
-	/**
-	 * map
-	 */
-	map: RawSourceMap | null;
-};
-type HashLike = {
-	/**
-	 * make hash update
-	 */
-	update: (data: string | Buffer, inputEncoding?: string) => HashLike;
-	/**
-	 * get hash digest
-	 */
-	digest: (encoding?: string) => string | Buffer;
-};
-type ClearCacheOptions = {
-	/**
-	 * drop cached source maps (default `true`)
-	 */
-	maps?: boolean | undefined;
-	/**
-	 * drop cached source/buffer copies (default `true`)
-	 */
-	source?: boolean | undefined;
-	/**
-	 * drop the parsed object form of cached source maps on `SourceMapSource` instances (default `false` — re-parsing JSON is significantly more expensive than `toString`). Only takes effect when a serialized form (buffer or string) is also retained, so the data remains recoverable.
-	 */
-	parsedMap?: boolean | undefined;
-};
+import type { HashLike } from "./helpers/getFromStreamChunks.js";
+import type {
+	MapOptions,
+	RawSourceMap,
+	SourceAndMap,
+	SourceValue,
+} from "./helpers/sourceMap.js";
+import type { ClearCacheOptions } from "./helpers/stringBufferUtils.js";
+/** @import { HashLike } from "./helpers/getFromStreamChunks.js" */
+/** @import { MapOptions, RawSourceMap, SourceAndMap, SourceValue } from "./helpers/sourceMap.js" */
+/** @import { ClearCacheOptions } from "./helpers/stringBufferUtils.js" */
 /**
- * @typedef {object} MapOptions
- * @property {boolean=} columns need columns?
- * @property {boolean=} module is module
- * @property {boolean=} scopes emit the `scopes` field from the bindings the sources declare
+ * The sources whose `bytes()` is a `Buffer` extend `Source<Buffer>`.
+ * @template {Uint8Array} [Bytes=Uint8Array]
  */
-/**
- * @typedef {object} RawSourceMap
- * @property {number} version version
- * @property {string[]} sources sources
- * @property {string[]} names names
- * @property {string=} sourceRoot source root
- * @property {string[]=} sourcesContent sources content
- * @property {string} mappings mappings
- * @property {string} file file
- * @property {string=} debugId debug id
- * @property {number[]=} ignoreList ignore list
- * @property {string=} scopes encoded `scopes` field of the "Scopes" proposal
- */
-/** @typedef {string | Buffer} SourceValue */
-/**
- * @typedef {object} SourceAndMap
- * @property {SourceValue} source source
- * @property {RawSourceMap | null} map map
- */
-/**
- * @typedef {object} HashLike
- * @property {(data: string | Buffer, inputEncoding?: string) => HashLike} update make hash update
- * @property {(encoding?: string) => string | Buffer} digest get hash digest
- */
-/**
- * @typedef {object} ClearCacheOptions
- * @property {boolean=} maps drop cached source maps (default `true`)
- * @property {boolean=} source drop cached source/buffer copies (default `true`)
- * @property {boolean=} parsedMap drop the parsed object form of cached source maps on `SourceMapSource` instances (default `false` — re-parsing JSON is significantly more expensive than `toString`). Only takes effect when a serialized form (buffer or string) is also retained, so the data remains recoverable.
- */
-declare class Source {
+declare class Source<Bytes extends Uint8Array = Uint8Array> {
 	/**
 	 * @returns {SourceValue} source
 	 */
@@ -153,15 +41,15 @@ declare class Source {
 	 * them that overrides `buffer()` / `buffers()` must override `bytes()` /
 	 * `bytesList()` too. This base implementation delegates, so direct
 	 * subclasses of `Source` get them for free.
-	 * @returns {Uint8Array} bytes
+	 * @returns {Bytes} bytes
 	 */
-	bytes(): Uint8Array;
+	bytes(): Bytes;
 	/**
 	 * Like {@link Source#bytes}, but as a list of chunks, which avoids joining
 	 * the children of composite sources (see {@link Source#buffers}).
-	 * @returns {Uint8Array[]} list of bytes
+	 * @returns {Bytes[]} list of bytes
 	 */
-	bytesList(): Uint8Array[];
+	bytesList(): Bytes[];
 	/**
 	 * @returns {number} size
 	 */
@@ -199,14 +87,4 @@ declare class Source {
 		options?: ClearCacheOptions | undefined,
 		visited?: WeakSet<Source> | undefined,
 	): void;
-}
-declare namespace Source {
-	export {
-		MapOptions,
-		RawSourceMap,
-		SourceValue,
-		SourceAndMap,
-		HashLike,
-		ClearCacheOptions,
-	};
 }

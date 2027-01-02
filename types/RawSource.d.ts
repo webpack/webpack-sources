@@ -1,20 +1,21 @@
 export = RawSource;
 import Source = require("./Source");
 import type {
-	ClearCacheOptions,
+	GeneratedSourceInfo,
 	HashLike,
-	MapOptions,
-	RawSourceMap,
-	SourceValue,
-} from "./Source.js";
-import type { GeneratedSourceInfo } from "./helpers/getGeneratedSourceInfo.js";
-import type {
 	OnChunk,
 	OnName,
 	OnSource,
 	Options,
-} from "./helpers/streamChunks.js";
-declare class RawSource extends Source {
+} from "./helpers/getFromStreamChunks.js";
+import type {
+	MapOptions,
+	RawSourceMap,
+	SourceValue,
+} from "./helpers/sourceMap.js";
+import type { ClearCacheOptions } from "./helpers/stringBufferUtils.js";
+/** @extends {Source<Buffer>} */
+declare class RawSource extends Source<Buffer> {
 	/**
 	 * @type {boolean}
 	 */
@@ -94,6 +95,4 @@ declare class RawSource extends Source {
 	 * @returns {void}
 	 */
 	updateHash(hash: HashLike): void;
-	bytes: RawSource["buffer"];
-	bytesList: RawSource["buffers"];
 }

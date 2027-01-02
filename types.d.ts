@@ -6,9 +6,8 @@
  * the package's public shape: every class is available as both a value and a
  * type, next to the public helper types.
  *
- * TypeScript emits `export =` next to `export type`, which versions before 7
- * reject (TS2309), so `scripts/fix-types.mjs` moves these types into the
- * namespace of the exported value.
+ * The helper types live in helpers with named exports: TypeScript before 7 rejects
+ * the declarations of types next to `module.exports = value` (TS2309).
  *
  * TODO: remove this file in the next major release and point `types` in
  * `package.json` at the generated `types/index.d.ts`. That requires the
@@ -17,20 +16,19 @@
  * change for the shape of the public types.
  */
 
-import CachedSource = require("./types/CachedSource");
-import CompatSource = require("./types/CompatSource");
-import ConcatSource = require("./types/ConcatSource");
+import CachedSourceClass = require("./types/CachedSource");
+import CompatSourceClass = require("./types/CompatSource");
+import ConcatSourceClass = require("./types/ConcatSource");
 import OriginalSource = require("./types/OriginalSource");
 import PrefixSource = require("./types/PrefixSource");
 import RawSource = require("./types/RawSource");
 import ReplaceSource = require("./types/ReplaceSource");
 import SizeOnlySource = require("./types/SizeOnlySource");
-import Source = require("./types/Source");
+import SourceClass = require("./types/Source");
 import SourceMapSource = require("./types/SourceMapSource");
-import GetGeneratedSourceInfo = require("./types/helpers/getGeneratedSourceInfo");
+import GetFromStreamChunks = require("./types/helpers/getFromStreamChunks");
 import Scopes = require("./types/helpers/scopes");
 import SourceMap = require("./types/helpers/sourceMap");
-import StreamChunks = require("./types/helpers/streamChunks");
 import StringBufferUtils = require("./types/helpers/stringBufferUtils");
 
 declare namespace exports {
@@ -39,31 +37,54 @@ declare namespace exports {
 		export import sourceMap = SourceMap;
 		export import stringBufferUtils = StringBufferUtils;
 	}
-	export type OnChunk = StreamChunks.OnChunk;
-	export type OnName = StreamChunks.OnName;
-	export type OnSource = StreamChunks.OnSource;
-	export type CachedData = CachedSource.CachedData;
-	export type SourceLike = CompatSource.SourceLike;
-	export type ConcatSourceChild = ConcatSource.Child;
+	export type OnChunk = GetFromStreamChunks.OnChunk;
+	export type OnName = GetFromStreamChunks.OnName;
+	export type OnSource = GetFromStreamChunks.OnSource;
+	export type CachedData = StringBufferUtils.CachedData;
+	export type SourceLike = GetFromStreamChunks.SourceLike;
+	export type ConcatSourceChild = GetFromStreamChunks.Child;
 	export import Replacement = ReplaceSource.Replacement;
-	export type HashLike = Source.HashLike;
-	export type MapOptions = Source.MapOptions;
-	export type RawSourceMap = Source.RawSourceMap;
-	export type SourceAndMap = Source.SourceAndMap;
-	export type SourceValue = Source.SourceValue;
-	export type GeneratedSourceInfo = GetGeneratedSourceInfo.GeneratedSourceInfo;
-	export type StreamChunksOptions = StreamChunks.Options;
+	export type HashLike = GetFromStreamChunks.HashLike;
+	export type MapOptions = SourceMap.MapOptions;
+	export type RawSourceMap = SourceMap.RawSourceMap;
+	export type SourceAndMap = SourceMap.SourceAndMap;
+	export type SourceValue = SourceMap.SourceValue;
+	export type GeneratedSourceInfo = GetFromStreamChunks.GeneratedSourceInfo;
+	export type StreamChunksOptions = GetFromStreamChunks.Options;
+	// These classes are also namespaces of their helper types. `Source` has no type
+	// parameter here, so a subclass stays assignable to `typeof Source`.
+	export class Source extends SourceClass {}
+	export namespace Source {
+		export type MapOptions = SourceMap.MapOptions;
+		export type RawSourceMap = SourceMap.RawSourceMap;
+		export type SourceValue = SourceMap.SourceValue;
+		export type SourceAndMap = SourceMap.SourceAndMap;
+		export type HashLike = GetFromStreamChunks.HashLike;
+		export type ClearCacheOptions = StringBufferUtils.ClearCacheOptions;
+	}
+	export class CachedSource extends CachedSourceClass {}
+	export namespace CachedSource {
+		export type BufferedMap = SourceMap.BufferedMap;
+		export type ScopesReplay = Scopes.ScopesReplay;
+		export type BufferEntry = SourceMap.BufferEntry;
+		export type BufferedMaps = SourceMap.BufferedMaps;
+		export type CachedData = StringBufferUtils.CachedData;
+	}
+	export class CompatSource extends CompatSourceClass {}
+	export namespace CompatSource {
+		export type SourceLike = GetFromStreamChunks.SourceLike;
+	}
+	export class ConcatSource extends ConcatSourceClass {}
+	export namespace ConcatSource {
+		export type Child = GetFromStreamChunks.Child;
+	}
 	export {
-		Source,
 		RawSource,
 		OriginalSource,
 		SourceMapSource,
-		CachedSource,
-		ConcatSource,
 		ReplaceSource,
 		PrefixSource,
 		SizeOnlySource,
-		CompatSource,
 	};
 }
 

@@ -14,5 +14,9 @@ declare function _exports(
 	onName: OnName,
 	finalSource: boolean,
 ): GeneratedSourceInfo;
-import type { GeneratedSourceInfo } from "./getGeneratedSourceInfo.js";
-import type { OnChunk, OnName, OnSource } from "./streamChunks.js";
+import type {
+	GeneratedSourceInfo,
+	OnChunk,
+	OnName,
+	OnSource,
+} from "./getFromStreamChunks.js";
